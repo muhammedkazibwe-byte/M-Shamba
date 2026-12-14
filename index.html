@@ -8,7 +8,7 @@
 <script>
 // ===== CONNECT YOUR DATABASE: paste the two values from Supabase > Project Settings > API.
 // Use the "anon / public" key ONLY. Never paste a secret or service_role key here. =====
-window.MSHAMBA={SUPABASE_URL:"",SUPABASE_ANON_KEY:""};
+window.MSHAMBA={SUPABASE_URL:"https://fmxxoytxxvpegvsoudql.supabase.co",SUPABASE_ANON_KEY:""};
 </script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f4;--card:#fff;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0;--soft:#ecfdf5;--pri:#047857;--hd:#064e3b;--acc:#fbbf24;--warn:#fef2f2;--wbd:#fecaca}
@@ -327,7 +327,8 @@ $('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;const m=$('amsg'),em
   if(r.error)throw r.error;if(r.data.session)$('auth').classList.add('hidden');else m.textContent=t('a_check')}
  else{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;$('auth').classList.add('hidden')}}
  catch(x){m.textContent=t('a_err')+' '+x.message}};
-async function setUser(u){USER=u;GD={};if(u)await loadMine();else{try{S=JSON.parse(localStorage.getItem('msh_s')||'{}')}catch(e){S={}}}authUI();plan()}
+async function setUser(u){USER=u;GD={};if(u)await loadMine();else{try{S=JSON.parse(localStorage.getItem('msh_s')||'{}')}catch(e){S={}}}authUI();plan();gate()}
+function gate(){$('aclose').classList.toggle('hidden',!USER);if(USER)$('auth').classList.add('hidden');else{$('auth').classList.remove('hidden');$('a_lang').value=L;authMode()}}
 async function loadMine(){try{
  const pr=(await sb.from('profiles').select('language').eq('id',USER.id).single()).data;if(pr&&pr.language&&pr.language!=L)document.querySelector('[data-l='+pr.language+']').click();
  const g=(await sb.from('gardens').select('*')).data||[],p=(await sb.from('step_progress').select('garden_id,step_index,done')).data||[],by={};
