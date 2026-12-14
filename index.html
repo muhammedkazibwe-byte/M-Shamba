@@ -294,12 +294,19 @@ function local(q){q=q.toLowerCase();const I={en:1,lg:2,sw:3}[L],l=LB[L],k=Object
 const fmt=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/^[-*] /gm,'• ').replace(/\n/g,'<br>');
 function fill(d,t){d.innerHTML=fmt(t);$('chat').scrollTop=1e6}
 function say(w,txt){const d=document.createElement('div');d.className='msg '+w;if(w=='u')d.textContent=txt;else d.innerHTML=fmt(txt);$('chat').appendChild(d);$('chat').scrollTop=1e6;return d}
+const AI={en:'Answered by AI. Check important advice with your agricultural officer.',lg:"Eby'okuddamu bya AI. Kakasa amagezi amakulu n'omusomesa w'obulimi.",sw:'Jibu la AI. Thibitisha ushauri muhimu na afisa kilimo.'};
+const NOAI={en:'AI is not available, so this is a basic answer.',lg:'AI tekola kati, kino kya kuddamu kyangu.',sw:'AI haipatikani, hili ni jibu la msingi.'};
 async function ask(q){say('u',q);H.push({role:'user',content:q});
  if(SP){const c=C[$('crop').value],SYS=`You are Bwana Shamba, a practical agricultural extension assistant for Ugandan smallholder farmers. Reply in the language of the farmer's last message (English, Luganda or Swahili; the app language is ${L}). Be concise (under 150 words), use short bullet points, and give concrete measurements and UGX amounts where useful. If unsure, say so. For diagnosis, pesticide choice and doses, tell the farmer to confirm with their district agricultural officer. Do not invent market prices: prices in this app are indicative only. The farmer is currently viewing: ${c.n}; region note: ${RG[$('reg').value]}`;
  let m=H.slice(-7);while(m.length&&m[0].role!='user')m.shift();m=m.map(x=>({...x}));m[0].content=SYS+'\n\nFarmer: '+m[0].content;
  const d=say('b','…');let r='';
  try{const o=await SP(m,{cache:false,onText:({text})=>{if(text)fill(d,text)}});r=o.text}catch(e){r=''}
  if(r){fill(d,r);H.push({role:'assistant',content:r});return}d.remove()}
+ if(sb&&USER){const d=say('b','…');let why='';
+  try{const{data,error}=await sb.functions.invoke('shamba',{body:{messages:H.slice(-8),lang:L,crop:cn($('crop').value),region:RN.en[['c','w','e','n'].indexOf($('reg').value)]}});
+   if(data&&data.text){fill(d,data.text);H.push({role:'assistant',content:data.text});$('mode').textContent=AI[L];return}
+   why=error?error.message:'';if(error&&error.context&&error.context.json)why=(await error.context.json()).error||why}catch(e){why=why||e.message}
+  d.remove();$('mode').textContent=NOAI[L]+(why?' ('+why+')':'')}
  say('b',local(q))}
 (async()=>{try{if(window.claude&&claude.use)SP=await claude.use('sample')}catch(e){}mode()})();
 $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(v){$('ci').value='';ask(v)}};
