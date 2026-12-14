@@ -1,9 +1,20 @@
-"""M-Shamba admin dashboard (Streamlit). Admins sign in with their M-Shamba account."""
+"""M-Shamba: the farmer app (sign up / sign in) and the admin dashboard on one link."""
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 from supabase import create_client
 
-st.set_page_config(page_title="M-Shamba admin", page_icon="🌱", layout="wide")
+st.set_page_config(page_title="M-Shamba", page_icon="🌱", layout="wide")
+page = st.sidebar.radio("Open", ["Farmer app", "Admin"])
+if page == "Farmer app":
+    app = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+    if hasattr(st, "iframe"):
+        st.iframe(app, height=900)
+    else:
+        import streamlit.components.v1 as components
+        components.html(app, height=900, scrolling=True)
+    st.stop()
+
 URL, KEY = st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_ANON_KEY"]   # public (anon) key only
 
 
