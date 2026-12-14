@@ -1,0 +1,98 @@
+"""M-Shamba admin dashboard (Streamlit). Admins sign in with their M-Shamba account."""
+import pandas as pd
+import streamlit as st
+from supabase import create_client
+
+st.set_page_config(page_title="M-Shamba admin", page_icon="🌱", layout="wide")
+URL, KEY = st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_ANON_KEY"]   # public (anon) key only
+
+
+def sign_in():
+    st.title("M-Shamba admin")
+    with st.form("login"):
+        email = st.text_input("Email")
+        pw = st.text_input("Password", type="password")
+        if st.form_submit_button("Sign in"):
+            sb = create_client(URL, KEY)
+            try:
+                res = sb.auth.sign_in_with_password({"email": email, "password": pw})
+                me = sb.table("profiles").select("role").eq("id", res.user.id).single().execute().data
+                if me["role"] != "admin":
+                    st.error("This account is not an admin.")
+                    return
+                st.session_state.sb = sb
+                st.rerun()
+            except Exception as e:
+                st.error(f"Sign-in failed: {e}")
+
+
+if "sb" not in st.session_state:
+    sign_in()
+    st.stop()
+sb = st.session_state.sb
+
+
+@st.cache_data(ttl=60)
+def load(view: str) -> pd.DataFrame:
+    return pd.DataFrame(sb.table(view).select("*").execute().data)
+
+
+st.sidebar.button("Sign out", on_click=lambda: st.session_state.pop("sb"))
+if st.sidebar.button("Refresh data"):
+    st.cache_data.clear()
+tab1, tab2, tab3, tab4 = st.tabs(["Overview", "Farmers", "Garden progress", "Prices"])
+
+farmers = load("farmer_summary")
+farmers = farmers[farmers["role"] == "farmer"] if not farmers.empty else farmers
+gardens = load("farmer_progress")
+
+with tab1:
+    a, b, c, d = st.columns(4)
+    a.metric("Farmers signed up", len(farmers))
+    b.metric("Gardens started", len(gardens))
+    c.metric("Average progress", f"{gardens['percent_done'].astype(float).mean():.0f}%" if not gardens.empty else "–")
+    if not gardens.empty:
+        recent = pd.to_datetime(gardens["last_activity"], utc=True) > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=7)
+        d.metric("Active in last 7 days", int(recent.sum()))
+        st.subheader("Gardens by crop")
+        st.bar_chart(gardens["crop"].value_counts())
+    if not farmers.empty:
+        st.subheader("Farmers by district")
+        st.bar_chart(farmers["district"].fillna("Unknown").value_counts())
+
+with tab2:
+    if farmers.empty:
+        st.info("No farmers yet.")
+    else:
+        q = st.text_input("Search name, phone or district")
+        df = farmers.drop(columns=["role", "id"])
+        if q:
+            df = df[df.astype(str).apply(lambda r: r.str.contains(q, case=False).any(), axis=1)]
+        st.dataframe(df, use_container_width=True, hide_index=True,
+                     column_config={"avg_percent": st.column_config.ProgressColumn("avg_percent", min_value=0, max_value=100, format="%d%%")})
+        st.download_button("Download CSV", df.to_csv(index=False), "farmers.csv")
+
+with tab3:
+    if gardens.empty:
+        st.info("No gardens yet.")
+    else:
+        crop = st.multiselect("Crop", sorted(gardens["crop"].unique()))
+        df = gardens[gardens["crop"].isin(crop)] if crop else gardens
+        df = df.drop(columns=["garden_id", "user_id"])
+        st.dataframe(df, use_container_width=True, hide_index=True,
+                     column_config={"percent_done": st.column_config.ProgressColumn("percent_done", min_value=0, max_value=100, format="%d%%")})
+        st.download_button("Download CSV", df.to_csv(index=False), "garden_progress.csv")
+
+with tab4:
+    st.caption("Edit the market prices farmers see. 'n' is a number used for fertilizer costs (DAP, Urea, NPK rows only).")
+    prices = pd.DataFrame(sb.table("prices").select("*").order("sort").execute().data)
+    edited = st.data_editor(prices, num_rows="dynamic", use_container_width=True, hide_index=True, key="pe")
+    if st.button("Save prices"):
+        rows = []
+        for r in edited.astype(object).where(edited.notna(), None).to_dict("records"):
+            if r.get("id") and r.get("p"):
+                r["n"] = int(r["n"]) if r.get("n") is not None else None
+                r["sort"] = int(r["sort"]) if r.get("sort") is not None else 0
+                rows.append(r)
+        sb.table("prices").upsert(rows).execute()
+        st.success(f"Saved {len(rows)} rows. Farmers see the change on their next page load.")

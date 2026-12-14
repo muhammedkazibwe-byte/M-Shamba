@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M-Shamba Uganda</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+// ===== CONNECT YOUR DATABASE: paste the two values from Supabase > Project Settings > API.
+// Use the "anon / public" key ONLY. Never paste a secret or service_role key here. =====
+window.MSHAMBA={SUPABASE_URL:"",SUPABASE_ANON_KEY:""};
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f4;--card:#fff;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0;--soft:#ecfdf5;--pri:#047857;--hd:#064e3b;--acc:#fbbf24;--warn:#fef2f2;--wbd:#fecaca}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#17221c;--tx:#e5ede8;--mut:#9fb3a8;--bd:#2a3a31;--soft:#12261c;--pri:#10b981;--warn:#2a1717;--wbd:#5b2a2a}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#17221c;--tx:#e5ede8;--mut:#9fb3a8;--bd:#2a3a31;--soft:#12261c;--pri:#10b981;--warn:#2a1717;--wbd:#5b2a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 14px}
+header{background:var(--hd);color:#fff;border-bottom:4px solid var(--acc)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+header b{font-size:20px}header small{background:var(--acc);color:#064e3b;border-radius:99px;padding:1px 8px;font-size:10px;font-weight:700;margin-left:6px}
+header span{display:block;font-size:12px;color:#a7f3d0}
+.lg button{background:#065f46;color:#d1fae5;border:1px solid #047857;padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+.lg button.on,#tabs button.on{background:var(--acc);color:#064e3b;border-color:var(--acc)}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 14px}
+#tabs button{white-space:nowrap;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 14px;border-radius:99px;cursor:pointer;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:18px}h3{margin:0 0 8px;font-size:15px}.m{color:var(--mut);font-size:12px}
+.g{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.gp{grid-template-columns:minmax(0,300px) 1fr}
+@media(max-width:760px){.gp{grid-template-columns:1fr}}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+select,input[type=date],input[type=text],input[type=password]{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.est{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.est p{margin:2px 0}.est .v{font-weight:800;color:var(--pri);font-size:16px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;width:120px}.bar i{display:block;height:8px;background:var(--pri)}
+.st{display:flex;gap:10px;padding:12px;border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:12px;margin-top:10px;background:var(--bg)}
+.st.ok{border-left-color:var(--pri);opacity:.65}.st.ok b{text-decoration:line-through}
+.st.late{border-left-color:#dc2626}.st p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.st input{width:18px;height:18px;margin-top:3px;accent-color:var(--pri)}
+.sh{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tg{background:#fef3c7;color:#78350f;border-radius:99px;padding:1px 8px;font-size:10px;font-weight:700;text-transform:uppercase}
+.dt{background:var(--hd);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd)}th{font-size:11px;text-transform:uppercase;color:var(--mut)}
+.up{color:#059669}.dn{color:#dc2626}
+.q{border-top:4px solid var(--pri)}.q.bad{border-top-color:#dc2626;background:var(--warn);border-color:var(--wbd)}
+#chat{height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:10px 0}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:13px;word-wrap:break-word}
+.msg.b{background:var(--card);border:1px solid var(--bd)}.msg.u{background:var(--pri);color:#fff;margin-left:auto}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer;margin:0 6px 6px 0}
+.row{display:flex;gap:8px}.row input{flex:1}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:10px}.brand svg.lo{width:40px;height:40px;flex:none}
+.lb{background:#065f46;color:#d1fae5;border:1px solid #047857;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(15,23,19,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal.hidden{display:none}.box{width:100%;max-width:420px;max-height:92vh;overflow:auto;margin:0}
+.seg{display:flex;gap:6px;margin:10px 0}.seg button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:600;cursor:pointer}.seg .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.x{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+.hidden{display:none}footer{text-align:center;color:var(--mut);font-size:11px;padding:16px}a{color:var(--pri);font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="brand"><svg class="lo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#065f46"/><path d="M24 37V23" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/><path d="M24 27c-7 0-10-4-10-9 6 0 10 3 10 9z" fill="#fbbf24"/><path d="M24 23c0-6 4-9 10-9 0 6-4 10-10 9z" fill="#a7f3d0"/><path d="M13 38c7-3.5 15-3.5 22 0" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div><b>M-Shamba<small>UGANDA</small></b><span data-i="tag"></span></div></div>
+<div class="row" style="align-items:center"><div id="acct"></div><div class="lg"><button data-l="en" class="on">EN</button> <button data-l="lg">LG</button> <button data-l="sw">SW</button></div></div></div></header>
+<nav id="tabs" class="w"></nav>
+<main class="w">
+
+<section id="s-plan"><div class="g gp">
+<div class="card"><h2 data-i="h_setup"></h2>
+<label data-i="crop"></label><select id="crop"></select>
+<label data-i="region"></label><select id="reg">
+<option value="c">Central / Buganda</option><option value="w">Western</option><option value="e">Eastern / Busoga / Elgon</option><option value="n">Northern / Karamoja</option></select>
+<label><span data-i="acres"></span>: <b id="acv">1</b></label><input id="ac" type="range" min="0.5" max="20" step="0.5" value="1">
+<label data-i="date"></label><input id="dt" type="date">
+<p class="m" id="rtip"></p></div>
+<div class="card"><h2 data-i="h_est"></h2><p class="m" data-i="est_note"></p><div class="g g3" id="est"></div></div></div>
+<div class="card"><div class="sh" style="justify-content:space-between"><div><h2 id="tlh"></h2><p class="m" data-i="tl_note"></p></div>
+<div><span class="m" data-i="prog"></span> <b id="pn"></b><div class="bar"><i id="pb"></i></div></div></div><div id="steps"></div></div></section>
+
+<section id="s-market" class="hidden"><div class="card"><h2 data-i="h_mkt"></h2>
+<p class="m" data-i="mkt_note"></p><div class="sc"><table><thead><tr><th data-i="c_crop"></th><th data-i="c_price"></th><th data-i="c_where"></th><th data-i="c_per"></th><th data-i="c_trend"></th></tr></thead><tbody id="mb"></tbody></table></div><p class="m" id="msrc" style="margin-top:10px"></p></div></section>
+
+<section id="s-quality" class="hidden"><div class="card"><h2 data-i="h_q"></h2></div><div class="g g3" id="qc"></div></section>
+
+<section id="s-ask" class="hidden"><div class="card"><h2 data-i="h_ask"></h2><p class="m" data-i="ask_note"></p>
+<div id="chips"></div><div id="chat"></div>
+<form id="cf" class="row"><input id="ci" type="text" required autocomplete="off"><button class="btn" data-i="send"></button></form>
+<p class="m" id="mode"></p></div></section>
+
+<section id="s-src" class="hidden"><div class="card"><h2 data-i="h_src"></h2></div><div class="g g3" id="sc2"></div></section>
+</main>
+<footer data-i="foot"></footer>
+
+<div id="auth" class="modal hidden"><div class="card box"><div class="sh" style="justify-content:space-between"><h2>M-Shamba</h2><button class="x" id="aclose" aria-label="Close">&times;</button></div>
+<div class="seg"><button id="m-in" class="on" type="button" data-i="a_in"></button><button id="m-up" type="button" data-i="a_up"></button></div>
+<form id="af"><div id="upf" class="hidden"><label data-i="a_name"></label><input id="a_name" type="text" autocomplete="name">
+<label data-i="a_phone"></label><input id="a_phone" type="text" inputmode="tel" autocomplete="tel">
+<label data-i="a_dist"></label><input id="a_dist" type="text" list="dl"><datalist id="dl"><option value="Kampala"><option value="Wakiso"><option value="Mukono"><option value="Masaka"><option value="Mbarara"><option value="Gulu"><option value="Lira"><option value="Mbale"><option value="Jinja"><option value="Kasese"><option value="Kabarole"><option value="Arua"><option value="Soroti"><option value="Iganga"><option value="Tororo"><option value="Hoima"><option value="Kabale"><option value="Rakai"><option value="Kyotera"><option value="Lyantonde"><option value="Luwero"><option value="Mityana"><option value="Mpigi"><option value="Busia"><option value="Nakapiripirit"></datalist>
+<label data-i="a_lang"></label><select id="a_lang"><option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option></select></div>
+<label data-i="a_mail"></label><input id="a_mail" type="email" required autocomplete="email">
+<label data-i="a_pass"></label><input id="a_pass" type="password" required minlength="8" autocomplete="current-password">
+<label id="consent" class="hidden" style="text-transform:none;font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="a_cons" type="checkbox" style="width:auto;margin-top:3px"><span data-i="a_cons"></span></label>
+<button class="btn" id="asub" style="width:100%;margin-top:12px"></button><p class="m" id="amsg"></p></form></div></div>
+<script>
+const $=id=>document.getElementById(id),Q=s=>document.querySelectorAll(s);
+let L='en',S={},H=[],SP=null;
+try{S=JSON.parse(localStorage.getItem('msh_s')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('msh_s',JSON.stringify(S))}catch(e){}};
+const f=n=>n.toLocaleString('en-US'),M=n=>n>=1e6?(n/1e6).toFixed(1)+'M':f(n);
+
+const T={
+en:{tag:"Smart crop planner & market hub • Obulimi Obw'omugaso",t_plan:"📅 Planner",t_market:"📊 Markets",t_quality:"🛡️ Quality",t_ask:"🤖 Ask Bwana Shamba",t_src:"🔗 Sources",
+h_setup:"1. Set up your garden",crop:"Crop",region:"Region",acres:"Garden size (acres)",date:"Planting date",est_note:"Planning estimates for your acreage, not guarantees. Fertilizer costs for maize, beans and cassava use Farmgain's latest prices; seed, matooke, coffee and revenue figures are rough estimates.",h_est:"2. Harvest estimates",
+tl_note:"Dated steps, including when and how to apply fertilizer. Red = due and not ticked.",prog:"Done:",h_mkt:"Market price directory (UGX)",mkt_note:"Prices reported by Farmgain Africa. They change weekly — check the source below before buying or selling.",
+c_crop:"Produce",c_trend:"Trend",c_price:"Price (UGX)",c_where:"Where",c_per:"Period",h_q:"Post-harvest & quality guard",h_ask:"Ask Bwana Shamba — AI extension officer",ask_note:"Ask about planting, harvest, fertilizer, pests or prices, in English, Luganda or Swahili.",
+send:"Send",ask_ph:"e.g. When do we harvest beans? / Tusimba di ebijanjaalo?",h_src:"Official portals & networks",visit:"Visit site",
+foot:"© 2026 M-Shamba Uganda • A planning guide. Confirm advice with your local agricultural extension officer.",seed:"Seed / planting material",fert:"Fertilizer",yld:"Projected yield",rev:"Expected revenue",
+hi:"Oli otya! I am Bwana Shamba. How can I help your garden today?",a_in:"Sign in",a_up:"Create account",a_name:"Full name",a_phone:"Phone (optional)",a_dist:"District",a_lang:"Language",a_mail:"Email",a_pass:"Password (8+ characters)",a_cons:"I agree that M-Shamba stores my name, phone, district and farm progress to help me track my crops and so the M-Shamba team can see farmer progress.",a_out:"Sign out",a_off:"Accounts are not connected yet. Add your Supabase details in index.html (see README).",a_check:"Account created. Check your email to confirm, then sign in.",a_err:"Something went wrong:"},
+lg:{tag:"Enteekateeka y'ebirime n'akatale • Obulimi Obw'omugaso",t_plan:"📅 Enteekateeka",t_market:"📊 Akatale",t_quality:"🛡️ Omutindo",t_ask:"🤖 Buuza Bwana Shamba",t_src:"🔗 Ensibuko",
+h_setup:"1. Tegeka ennimiro yo",crop:"Ekirime",region:"Ekitundu",acres:"Obunene bw'ennimiro (ka)",date:"Olunaku lw'okusimba",est_note:"Ebibalirirwa ku ttaka lyo, si kakalu. Ebbeeyi y'ebigimusa bya kasooli, ebijanjaalo ne muwogo eva ku za Farmgain ez'omuggya; ensigo, ebitooke, emmwanyi n'ensimbi ezisuubirwa bibalirirwa byokka.",h_est:"2. Ebibalirirwa by'okukungula",
+tl_note:"Ennaku n'ebikolebwa, nga mw'otwalidde ebigimusa. Kyakyenvu = ekiseera kituuse naye tekitiikiddwa.",prog:"Ebikoleddwa:",h_mkt:"Ebeeyi mu butale (UGX)",mkt_note:"Ebbeeyi ezaalipoota ya Farmgain Africa. Zikyuka buli wiiki — kebera ensibuko wansi nga tonnaba kutunda oba kugula.",
+c_crop:"Ekirime",c_trend:"Entambula",c_price:"Bbeeyi (UGX)",c_where:"Wa",c_per:"Ekiseera",h_q:"Okukuuma omutindo ng'omaze okukungula",h_ask:"Buuza Bwana Shamba — omusomesa w'obulimi",ask_note:"Buuza ku kusimba, okukungula, ebigimusa, obuwuka oba ebeeyi.",
+send:"Weereza",ask_ph:"mu kifaananyi: Tusimba di ebijanjaalo?",h_src:"Ebitongole by'obulimi",visit:"Genda ku mukutu",
+foot:"© 2026 M-Shamba Uganda • Ekitabo ky'okuteekateeka. Kakasa amagezi n'omusomesa w'obulimi ow'omu kitundu.",seed:"Ensigo / eby'okusimba",fert:"Ebigimusa",yld:"Okukungula okusuubirwa",rev:"Ensimbi ezisuubirwa",
+hi:"Oli otya! Nze Bwana Shamba. Nkuyambe ntya ku nnimiro yo leero?",a_in:"Yingira",a_up:"Kola akawunti",a_name:"Amannya go ag'omu bujjuvu",a_phone:"Essimu (si ya buwaze)",a_dist:"Disitulikiti",a_lang:"Olulimi",a_mail:"Imeeri",a_pass:"Ekyama (obubonero 8+)",a_cons:"Nzikiriza M-Shamba okutereka erinnya lyange, essimu, disitulikiti n'enkulaakulana y'ennimiro yange, okuyamba okulondoola ebirime byange n'ekibiina kya M-Shamba okulaba enkulaakulana y'abalimi.",a_out:"Fuluma",a_off:"Akawunti tezinnaba kuyungibwa. Teeka ebikwata ku Supabase mu index.html (laba README).",a_check:"Akawunti ekoleddwa. Kebera imeeri yo okikakase, olwo oyingire.",a_err:"Wabaddewo ekizibu:"},
+sw:{tag:"Mpangaji wa mazao na kituo cha soko • Kilimo Bora",t_plan:"📅 Mpango",t_market:"📊 Masoko",t_quality:"🛡️ Ubora",t_ask:"🤖 Uliza Bwana Shamba",t_src:"🔗 Vyanzo",
+h_setup:"1. Panga shamba lako",crop:"Zao",region:"Eneo",acres:"Ukubwa wa shamba (ekari)",date:"Tarehe ya kupanda",est_note:"Makadirio kwa ekari zako, si hakikisho. Gharama za mbolea za mahindi, maharagwe na muhogo zinatumia bei za Farmgain za hivi karibuni; mbegu, matooke, kahawa na mapato ni makadirio tu.",h_est:"2. Makadirio ya mavuno",
+tl_note:"Hatua zenye tarehe, ikiwemo lini na jinsi ya kuweka mbolea. Nyekundu = muda umefika, haijatiwa tiki.",prog:"Imekamilika:",h_mkt:"Orodha ya bei sokoni (UGX)",mkt_note:"Bei zilizoripotiwa na Farmgain Africa. Hubadilika kila wiki — angalia chanzo kilicho chini kabla ya kuuza au kununua.",
+c_crop:"Zao",c_trend:"Mwelekeo",c_price:"Bei (UGX)",c_where:"Wapi",c_per:"Kipindi",h_q:"Ulinzi wa ubora baada ya mavuno",h_ask:"Uliza Bwana Shamba — afisa ugani wa AI",ask_note:"Uliza kuhusu kupanda, kuvuna, mbolea, wadudu au bei.",
+send:"Tuma",ask_ph:"mf. Tunavuna maharagwe lini?",h_src:"Tovuti rasmi na mitandao",visit:"Tembelea tovuti",
+foot:"© 2026 M-Shamba Uganda • Mwongozo wa kupanga. Thibitisha ushauri na afisa ugani wa eneo lako.",seed:"Mbegu / miche",fert:"Mbolea",yld:"Mavuno yanayotarajiwa",rev:"Mapato yanayotarajiwa",
+hi:"Hujambo! Mimi ni Bwana Shamba. Nikusaidie nini shambani leo?",a_in:"Ingia",a_up:"Fungua akaunti",a_name:"Jina kamili",a_phone:"Simu (si lazima)",a_dist:"Wilaya",a_lang:"Lugha",a_mail:"Barua pepe",a_pass:"Nenosiri (herufi 8+)",a_cons:"Nakubali M-Shamba ihifadhi jina, simu, wilaya na maendeleo ya shamba langu ili nifuatilie mazao yangu na timu ya M-Shamba ione maendeleo ya wakulima.",a_out:"Toka",a_off:"Akaunti bado hazijaunganishwa. Weka taarifa za Supabase kwenye index.html (angalia README).",a_check:"Akaunti imeundwa. Angalia barua pepe yako kuthibitisha, kisha ingia.",a_err:"Kuna hitilafu:"}};
+const t=k=>(T[L][k]||T.en[k]);
+
+// Crops: steps = [dayOffset, title, tag, description]
+const C={
+maize:{n:"Maize (Kasooli)",e:"🌽",seed:"Longe 5 / Bazooka",sr:10,su:"kg",sp:5000,fert:"DAP/NPK + Urea",fb:2,fc:430000,y:"15–20 bags (≈1.5–2 t)/acre",r:[1.2e6,1.8e6],h:"110–125 days after planting"},
+beans:{n:"Beans (Ebijanjaalo)",e:"🫘",seed:"NABE 15 / NABE 4",sr:25,su:"kg",sp:6000,fert:"DAP / SSP",fb:1,fc:180000,y:"6–10 bags (600–1,000 kg)/acre",r:[1.8e6,3e6],h:"60–75 days after planting"},
+matooke:{n:"Matooke (Bananas)",e:"🍌",seed:"Clean tissue-culture suckers",sr:450,su:"suckers",sp:3000,fert:"Manure + NPK / MOP",fb:4,fc:450000,y:"400–500 bunches/acre/year",r:[6e6,1e7],h:"10–12 months after planting"},
+cassava:{n:"Cassava (Muogo)",e:"🥔",seed:"NAROCASS 1 / NASE 14 cuttings",sr:10,su:"bags",sp:25000,fert:"NPK 17:17:17",fb:2,fc:280000,y:"8–12 t fresh roots/acre",r:[3.2e6,5e6],h:"10–12 months after planting"},
+coffee:{n:"Robusta Coffee (Kawa)",e:"☕",seed:"Clonal plantlets (wilt-resistant)",sr:450,su:"plantlets",sp:1500,fert:"Compost + NPK 25:5:5",fb:4,fc:520000,y:"2,000–3,000 kg red cherries/acre",r:[8e6,1.5e7],h:"about 18 months, then twice a year"}};
+const RG={c:"Central: plant at the start of rains — Mar–May (Season A) and late Aug–Nov (Season B).",w:"Western: two seasons — roughly Mar–May and Sep–Nov. Follow the first heavy rains.",e:"Eastern: two seasons — roughly Mar–May and Aug–Oct. Prepare land 3 weeks before rains.",n:"Northern: one long season — Apr/May to Aug. Prepare land early."};
+
+
+// Steps: [dayOffset, [EN title, tag, text], [LG ...], [SW ...]]
+const ST={
+maize:[
+[0,["Plant + basal fertilizer","Fertilizer: DAP/NPK","Clear land 2–3 weeks before rains. Holes 5 cm deep, rows 75 cm apart, 25 cm between holes (~21,000/acre), 1 seed each. Put ~2.5 g DAP/NPK (a level bottle-top) in each hole, cover with 2 cm soil, then add the seed."],["Simba + ekigimusa ekisooka","Ekigimusa: DAP/NPK","Longoosa ettaka wiiki 2–3 enkuba nga tennatonnya. Ebinnya buziba cm 5, ennyiriri cm 75, wakati w'ebinnya cm 25 (~21,000 mu ka), ensigo emu. Teeka DAP/NPK nga g 2.5 (ekibikka ky'eccupa) mu kinnya, bikkako ettaka cm 2, olwo oteeke ensigo."],["Panda + mbolea ya kupandia","Mbolea: DAP/NPK","Safisha shamba wiki 2–3 kabla ya mvua. Mashimo kina sm 5, mistari sm 75, sm 25 kati ya mashimo (~21,000/ekari), mbegu 1. Weka DAP/NPK ~g 2.5 (kifuniko cha chupa) kila shimo, funika udongo sm 2, kisha weka mbegu."]],
+[21,["Weed + top-dress","Fertilizer: Urea/CAN","At knee height (3–4 weeks) weed, then apply ~2.5 g Urea or CAN per plant (50 kg/acre) in a ring 5–7 cm from the stem on moist soil. Keep it off the leaves."],["Kuggyawo omuddo + ekigimusa eky'okubiri","Ekigimusa: Urea/CAN","Ebimera bwe bituuka mu kugulu (wiiki 3–4) ggyawo omuddo, olwo oteeke Urea oba CAN nga g 2.5 ku kimera (kg 50 mu ka) mu nkulungo cm 5–7 okuva ku kikolo, ettaka nga limansira. Kitekwa ku bikoola."],["Palilia + mbolea ya kukuzia","Mbolea: Urea/CAN","Mmea ukifikia goti (wiki 3–4) palilia, kisha weka Urea au CAN ~g 2.5 kwa mmea (kg 50/ekari) kwenye duara sm 5–7 kutoka shina, udongo ukiwa na unyevu. Epuka majani."]],
+[35,["Armyworm / stalk borer check","Crop protection","Walk a W across the field and inspect 20 plants. Fresh holes or sawdust-like droppings in funnels mean treat early: dry ash or sand in each funnel, or a registered insecticide in the evening."],["Kebera ebiwuka by'ekirime","Okukuuma ekirime","Tambula nga W mu nnimiro okebere ebimera 20. Ebituli oba obuntu obulinga omusenyu mu kikoola kitegeeza obuwuka; teeka evvu oba omusenyu omukalu mu buli kikoola, oba eddagala eriwandiisiddwa akawungeezi."],["Kagua viwavi jeshi / vipekecha","Ulinzi wa mazao","Tembea kwa umbo la W shambani ukague mimea 20. Mashimo mapya au kinyesi kama vumbi la mbao kwenye faneli maana yake tibu mapema: majivu au mchanga mkavu kwenye kila faneli, au dawa iliyosajiliwa jioni."]],
+[60,["Tasseling & silking","Growth stage","Flowering needs water: mulch in dry spells. Finish weeding before this stage and do not dig deep. Uproot and bury plants with yellow streaks (streak virus)."],["Okuggya ebimuli","Ekiseera ky'okukula","Ebimuli byetaaga amazzi: bikka omuddo mu kyeya. Maliriza okuggyawo omuddo nga tonnaba, tolimirira nnyo. Siguula oziike ebimera ebirina obulwadde bw'ennyiriri (streak)."],["Kutoa maua","Hatua ya ukuaji","Maua yanahitaji maji: tandaza matandazo wakati wa ukame. Maliza palizi kabla ya hatua hii, usichimbe kwa kina. Ng'oa na uzike mimea yenye michirizi ya manjano (virusi vya streak)."]],
+[110,["Harvest cobs","Harvest","Harvest when husks are dry and brown and kernels are hard. Pick promptly, discard mouldy cobs, and keep cobs off bare soil."],["Kungula kasooli","Okukungula","Kungula ebikoola bwe bikala n'ensigo nga nkalu. Kungula mangu, ggyawo ezirina obuwuka, tozitereka ku ttaka."],["Vuna mahindi","Mavuno","Vuna maganda yakiwa makavu na punje ngumu. Vuna haraka, tupa yenye ukungu, usiweke magunzi kwenye udongo mtupu."]],
+[125,["Dry, shell, store","Post-harvest","Dry on a clean tarpaulin to 13.5% moisture (salt test: grain + a spoon of salt in a jar, shake 5 min — damp glass means too wet). Shell gently; store in tied PICS bags on pallets."],["Kaza, ssekula, tereka","Oluvannyuma lw'okukungula","Kaza ku ttaaka ennyonjo okutuuka ku 13.5% (ekigezo ky'omunnyo: ensigo n'ekijiiko ky'omunnyo mu ccupa, nyeenya eddakiika 5 — endabirwamu bw'efuuka ennyogovu, tekalidde). Ssekula mpola; tereka mu nsawo za PICS ezisibiddwa ku bipande."],["Kausha, menya, hifadhi","Baada ya mavuno","Kausha kwenye turubai safi hadi unyevu 13.5% (jaribio la chumvi: nafaka + kijiko cha chumvi kwenye chupa, tikisa dakika 5 — kioo chenye umande maana yake bado mbichi). Menya taratibu; hifadhi kwenye mifuko ya PICS iliyofungwa juu ya pallet."]]],
+beans:[
+[0,["Plant + basal fertilizer","Fertilizer: DAP/SSP","Fine seedbed. Rows 50 cm apart, 10 cm between plants (~80,000/acre), 3–5 cm deep. Put 30–50 kg/acre DAP or SSP in the furrow and mix with soil. No Urea — beans fix their own nitrogen."],["Simba + ekigimusa ekisooka","Ekigimusa: DAP/SSP","Teekateeka ettaka ennyonjo. Ennyiriri cm 50, wakati w'ebimera cm 10 (~80,000 mu ka), buziba cm 3–5. Teeka DAP oba SSP kg 30–50 mu ka mu mukuŋŋunta, ogitabule n'ettaka. Tosaanye Urea — ebijanjaalo bifuna nayitrojeni byabyo."],["Panda + mbolea ya kupandia","Mbolea: DAP/SSP","Tayarisha udongo laini. Mistari sm 50, sm 10 kati ya mimea (~80,000/ekari), kina sm 3–5. Weka DAP au SSP kg 30–50/ekari kwenye mfereji na uchanganye na udongo. Usitumie Urea — maharagwe hujitengenezea naitrojeni."]],
+[14,["Weeding + bean fly check","Pest & weeding","Weed shallowly 2 weeks after emergence. Check stem bases for bean fly (swollen, cracked stems, yellowing). Earth up stems and spray early morning if severe."],["Kuggyawo omuddo + okukebera ebiwuka","Obuwuka n'omuddo","Ggyawo omuddo mpola wiiki 2 ng'ebimera bimaze okuvaayo. Kebera wansi ku kikolo olabe obuwuka (ekikolo ekizimbye, ekyatise, okuddugala). Kuumira ettaka ku kikolo era fuuyira enkya singa kyeyongera."],["Palizi + kagua inzi wa maharagwe","Wadudu na palizi","Palilia kwa kina kifupi wiki 2 baada ya kuota. Kagua chini ya shina kwa inzi wa maharagwe (shina kuvimba, kupasuka, kuwa njano). Pandishia udongo na upulizie asubuhi mapema kama ni mkali."]],
+[35,["Flowering care","Flowering","Do not weed or walk through the crop while flowers are open. If leaves yellow, apply a foliar feed (follow the label rate)."],["Okulabirira ebimuli","Ebimuli","Tobumbula muddo wadde okutambulira mu nnimiro ng'ebimuli bibumbudde. Ebikoola bwe biddugala, fuuyira ekigimusa eky'ebikoola (goberera ebiragiro ku kapaaka)."],["Utunzaji wa maua","Maua","Usipalilie wala kutembea shambani maua yakiwa wazi. Majani yakiwa ya njano, tumia mbolea ya majani (fuata kipimo kwenye lebo)."]],
+[50,["Pod fill + aphids","Pest control","Check shoots and young pods for black aphids twice a week. Spray neem extract or a registered insecticide if colonies grow; never spray open flowers."],["Okujjula kw'ebisaanyi + obuwuka obuddugavu (aphids)","Okulwanyisa obuwuka","Kebera enduusi n'ebisaanyi ebito emirundi 2 mu wiiki. Fuuyira omuti gwa neem oba eddagala eriwandiisiddwa bwe byeyongera; towuuyira bimuli ebibumbudde."],["Kujaza maganda + vidukari","Kudhibiti wadudu","Kagua machipukizi na maganda machanga kwa vidukari weusi mara 2 kwa wiki. Pulizia mwarobaini au dawa iliyosajiliwa wakiongezeka; usipulizie maua yaliyo wazi."]],
+[75,["Harvest and thresh","Harvest","Harvest when ~90% of pods are dry and yellow-brown. Uproot in the morning, dry on canvas 3–5 days, thresh gently with a stick and winnow."],["Kungula n'okukuba","Okukungula","Kungula ebisaanyi bwe bikala ebitundu 90%. Siguula enkya, kaza ku kyoloboza nnaku 3–5, kuba mpola n'omuggo, olwo oyonje."],["Vuna na kupura","Mavuno","Vuna wakati ~90% ya maganda yamekauka. Ng'oa asubuhi, kausha kwenye turubai siku 3–5, pura taratibu kwa fimbo kisha pepeta."]],
+[85,["Weevil-proof storage","Storage","Dry to ~12% moisture (a bean should crack, not dent, when bitten). Fill PICS bags or airtight containers to the top, seal tightly, store off the floor."],["Okutereka awatali buwuka","Okutereka","Kaza okutuuka ku ~12% (ekijanjaalo kiteekwa okuwaguka bw'okiluma). Jjuza ensawo za PICS oba ebibbo ebisibiddwa obulungi, osibe bulungi, otereke waggulu w'ettaka."],["Hifadhi dhidi ya wadudu ghalani","Hifadhi","Kausha hadi ~12% unyevu (punje inapasuka, haitoboki, ukiuma). Jaza mifuko ya PICS au vyombo visivyopitisha hewa hadi juu, funga vizuri, hifadhi juu ya sakafu."]]],
+matooke:[
+[0,["Pits, manure, basal NPK","Fertilizer: manure + NPK","Dig pits 3×3×3 ft (90 cm each way), 3 m × 3 m apart (~450/acre), topsoil kept aside. Mix topsoil with 2–3 buckets (20 L) decomposed manure + ~200 g DAP/NPK, refill, plant the sucker in the rains, mulch."],["Ebinnya, obusa, NPK esooka","Ekigimusa: obusa + NPK","Saimba ebinnya fuuti 3×3×3 (cm 90), wakati waabyo mita 3×3 (~450 mu ka), ettaka eryawaggulu olireke ku bbali. Tabula ettaka n'obusa obuvunze ebibbo 2–3 (lita 20) + DAP/NPK nga g 200, zzaamu, osimbe mu nkuba, obikkeko omuddo."],["Mashimo, samadi, NPK ya awali","Mbolea: samadi + NPK","Chimba mashimo futi 3×3×3 (sm 90), mita 3×3 kati yake (~450/ekari), weka udongo wa juu kando. Changanya udongo wa juu na ndoo 2–3 (lita 20) za samadi iliyooza + ~g 200 DAP/NPK, jaza, panda chipukizi wakati wa mvua, tandaza matandazo."]],
+[60,["Desuckering & weeding","Canopy management","Keep 3 plants per stool: mother, daughter, granddaughter. Cut extra suckers at ground level. Keep a 1 m circle round each stool weed-free."],["Okuggyawo ebisimbe ebisukkiridde n'omuddo","Okulabirira ebitooke","Ssaawo ebimera 3 ku buli kisinde: maama, muwala, mwana wa muwala. Sala ebirala ku ttaka. Kuuma enkulungo ya mita 1 okwetooloola ekisinde nga temuli muddo."],["Kupunguza machipukizi + palizi","Usimamizi wa mgomba","Acha mimea 3 kwa kila kishina: mama, binti, mjukuu. Kata machipukizi ya ziada usawa wa ardhi. Weka duara la mita 1 kuzunguka kishina bila magugu."]],
+[120,["Mulch + potassium","Fertilizer: potassium","Spread 10 cm of dry grass mulch in a ring, 30 cm (1 ft) from the plant. Apply ~100 g MOP or high-potassium NPK per stool in a half-ring 30–50 cm away, on moist soil."],["Okubikka omuddo + potassium","Ekigimusa: potassium","Yanjaza omuddo omukalu buziba cm 10 mu nkulungo, cm 30 (fuuti 1) okuva ku kimera. Teeka MOP oba NPK erimu potassium nnyingi nga g 100 ku kisinde cm 30–50 okuva ku kimera, ettaka nga limansira."],["Matandazo + potasiamu","Mbolea: potasiamu","Tandaza nyasi kavu unene sm 10 kwenye duara, sm 30 (futi 1) kutoka kwenye mmea. Weka MOP au NPK yenye potasiamu nyingi ~g 100 kwa kishina kwenye nusu duara sm 30–50 kutoka shina, udongo ukiwa na unyevu."]],
+[180,["Wilt (BBW) & weevil prevention","Disease guard","Once the last hand has formed, cut the male bud with a forked stick ~15 cm below it. Sterilise tools with fire or bleach between plants. Uproot and bury wilting stools."],["Obulwadde bw'ebitooke (BBW) n'obuwuka","Okukuuma obulwadde","Ekikuta ekisembayo bwe kimala okuzaala, sala ekimuli ekisajja n'omuggo ogulina ekikoligo cm ~15 wansi waakyo. Zikiza ebikozesebwa n'omuliro oba bleach wakati w'ebimera. Siguula oziike ebisinde ebikala."],["Ugonjwa wa mnyauko (BBW) na wadudu","Ulinzi wa magonjwa","Kishada cha mwisho kikishaundwa, kata ua la kiume kwa fimbo yenye uma ~sm 15 chini yake. Safisha zana kwa moto au bleach kati ya mimea. Ng'oa na uzike vishina vinavyonyauka."]],
+[300,["Bunch support","Bunch care","Prop heavy bunches with forked poles ~2.5 m long, on the side the plant leans, so stems do not snap in wind."],["Okuwaniriza ebikuta","Okulabirira ebikuta","Wanirira ebikuta ebizitowa n'emiggo egirina ekikoligo egya mita ~2.5 ku ludda ekimera we kiwunzika, ebikolo bireme kukutuka mu mpewo."],["Kusaidia mikungu","Utunzaji wa mkungu","Saidia mikungu mizito kwa nguzo zenye uma urefu wa ~mita 2.5, upande mmea unapoegemea, ili shina lisivunjike kwa upepo."]],
+[365,["Harvest & re-feed","Harvest & feeding","Harvest when fingers are round and full, cutting the stem and leaving a handle. Twice a year at the start of rains, add 1 bucket of manure or compost per stool."],["Kungula n'okugimusa nate","Okukungula n'okugimusa","Kungula engalo bwe zizingirira ne zijjula, osale ekikolo ng'oleseewo ekikwaso. Emirundi 2 mu mwaka enkuba ng'etandika, teeka ekibbo 1 eky'obusa oba kompositi ku kisinde."],["Vuna na kurutubisha tena","Mavuno na kulisha","Vuna vidole vikiwa mviringo na vimejaa, ukate ukiacha mpini. Mara 2 kwa mwaka mvua zikianza, ongeza ndoo 1 ya samadi au mboji kwa kishina."]]],
+cassava:[
+[0,["Plant cuttings + basal NPK","Fertilizer: NPK","Use 20–25 cm cuttings with 5+ nodes from healthy 8–12-month-old stems. Plant 1 m × 1 m (~4,000/acre), slanted at 45° with 2/3 buried, buds up. Mix ~25 g NPK 17:17:17 into the soil around each plant."],["Simba ebikoola + NPK esooka","Ekigimusa: NPK","Kozesa ebikoola cm 20–25 ebiriko amagumba 5+ okuva ku bikolo ebiramu ebya myezi 8–12. Simba mita 1×1 (~4,000 mu ka), ng'ogyesika 45° ebitundu bibiri ku busatu mu ttaka, amaliba waggulu. Tabula NPK 17:17:17 nga g 25 mu ttaka okwetooloola buli kimera."],["Panda vipandikizi + NPK ya awali","Mbolea: NPK","Tumia vipandikizi sm 20–25 vyenye macho 5+ kutoka mashina yenye afya ya miezi 8–12. Panda mita 1×1 (~4,000/ekari), kwa pembe 45° theluthi 2 ndani ya udongo, macho juu. Changanya NPK 17:17:17 ~g 25 kwenye udongo kuzunguka kila mmea."]],
+[30,["Gap filling & weeding","Weed control","Replace cuttings that failed to sprout within 3–4 weeks. Weed at 1, 2 and 3 months so weeds never overtop the crop until the canopy closes."],["Okuzzaamu n'okuggyawo omuddo","Okufuga omuddo","Zzaamu ebikoola ebitaamera mu wiiki 3–4. Ggyawo omuddo ku mwezi 1, 2 ne 3 okutuusa ekirime lwe kibikka ettaka."],["Kuziba mapengo + palizi","Udhibiti wa magugu","Badilisha vipandikizi visivyoota ndani ya wiki 3–4. Palilia mwezi 1, 2 na 3 hadi majani yafunike udongo."]],
+[90,["Tuber start + potash","Fertilizer: potassium","Apply a potassium-rich fertilizer (~12 g per plant, about 50 kg/acre) in a ring 15 cm from the stem, or a handful of wood ash, on moist soil."],["Ebikoola bitandika + potash","Ekigimusa: potassium","Teeka ekigimusa erimu potassium nnyingi (g 12 ku kimera, kg 50 mu ka) mu nkulungo cm 15 okuva ku kikolo, oba evvu eritwala ekibatu, ettaka nga limansira."],["Mizizi kuanza + potashi","Mbolea: potasiamu","Weka mbolea yenye potasiamu (~g 12 kwa mmea, kg 50/ekari) kwenye duara sm 15 kutoka shina, au konzi ya majivu, udongo ukiwa na unyevu."]],
+[150,["Brown streak / mosaic check","Disease sanitation","Every 2 weeks inspect leaves for mosaic and stems for brown streaks. Uproot infected plants with their roots, burn them, and plant only clean cuttings."],["Okukebera obulwadde","Okuggyawo obulwadde","Buli wiiki 2 kebera ebikoola olabe ennyiriri (mosaic) n'ebikolo olabe amabala amakuusakuusa. Siguula ebimera ebirina obulwadde n'ebikolo byabyo, obyokye, osimbe ebikoola ebiyonjo byokka."],["Kagua kahawia / mosaiki","Usafi wa magonjwa","Kila wiki 2 kagua majani kwa mosaiki na mashina kwa michirizi ya kahawia. Ng'oa mimea iliyoambukizwa pamoja na mizizi, choma, na panda vipandikizi safi tu."]],
+[300,["Test harvest","Harvest testing","Dig 3–5 sample plants. Roots are ready when thick and starchy; harvest as needed, but do not leave them beyond ~18 months as they turn woody."],["Okugezesa okukungula","Okugezesa","Saimba ebimera 3–5 okugezesa. Emmere bw'ebeera mpanvu era erimu ebitaaka, kungula nga weetaaga; tolinda okusukka emyezi ~18 kubanga zikaluba."],["Jaribio la mavuno","Kupima mavuno","Chimba mimea 3–5 ya sampuli. Mizizi iko tayari ikiwa minene na yenye wanga; vuna kadri unavyohitaji, usiache zaidi ya miezi ~18 kwani huwa migumu."]],
+[365,["Chip and dry","Post-harvest","Peel and chip right after harvest (pieces 2–3 cm thick). Sun-dry on raised racks within 48 hours until they snap cleanly; keep off the soil and cover at night."],["Sala ofumbule okaze","Oluvannyuma lw'okukungula","Ggyako olususu osale amangu ng'omaze okukungula (obuziba cm 2–3). Kaza mu njuba ku bitanda ebiri waggulu mu ssaawa 48 okutuusa lwe bikutuka obulungi; tobikka ku ttaka, obibikkeko ekiro."],["Menya na kausha","Baada ya mavuno","Menya na katakata mara baada ya kuvuna (vipande unene sm 2–3). Kausha juani juu ya vichanja ndani ya saa 48 hadi vivunjike safi; viepushe na udongo na uvifunike usiku."]]],
+coffee:[
+[0,["Plant + compost/NPK","Fertilizer: compost + NPK","Dig holes 2×2×2 ft (60 cm each way), 3 m × 3 m apart (~450/acre), 1 month before rains. Mix topsoil with 1 bucket (20 L) decomposed manure + ~100 g NPK 17:17:17. Plant the clone at polybag depth, remove the bag, firm the soil, mulch."],["Simba + kompositi/NPK","Ekigimusa: kompositi + NPK","Saimba ebinnya fuuti 2×2×2 (cm 60), mita 3×3 (~450 mu ka), omwezi 1 enkuba nga tennatonnya. Tabula ettaka ery'oku ntikko n'ekibbo 1 (lita 20) eky'obusa obuvunze + NPK 17:17:17 nga g 100. Simba ekimera mu buziba obwali mu nsawo, ggyawo ensawo, nyiga ettaka, obikkeko omuddo."],["Panda + mboji/NPK","Mbolea: mboji + NPK","Chimba mashimo futi 2×2×2 (sm 60), mita 3×3 (~450/ekari), mwezi 1 kabla ya mvua. Changanya udongo wa juu na ndoo 1 (lita 20) ya samadi iliyooza + NPK 17:17:17 ~g 100. Panda mche kwa kina kilekile cha mfuko, ondoa mfuko, bana udongo, tandaza matandazo."]],
+[180,["Stem bending & mulching","Canopy training","Bend the main stem to ~45° (tie to a peg) to force vertical suckers; keep 2–3 vertical stems. Refresh dry-grass mulch 10 cm thick, 30 cm from the stem."],["Okukoona ekikolo n'okubikka","Okuyigiriza ekimera","Koona ekikolo ekikulu okutuuka ku ~45° (kisibe ku mulanga) ebirimba ebiyimiridde bitandike; ssaawo ebikolo 2–3 ebiyimiridde. Zzaamu omuddo omukalu cm 10, cm 30 okuva ku kikolo."],["Kukunja shina na matandazo","Kufunza mti","Kunja shina kuu hadi ~45° (funga kwenye kigingi) litoe machipukizi wima; acha mashina 2–3 wima. Ongeza matandazo ya nyasi unene sm 10, sm 30 kutoka shina."]],
+[270,["Nitrogen booster","Fertilizer: nitrogen","As rains begin, broadcast ~150 g NPK 25:5:5 or CAN per tree under the canopy edge on moist soil, then mulch over it. Do not pile it against the stem."],["Ekigimusa kya nayitrojeni","Ekigimusa: nayitrojeni","Enkuba ng'etandika, ansa NPK 25:5:5 oba CAN nga g 150 ku muti wansi w'oluwuuwo, ettaka nga limansira, obikkeko omuddo. Togitula ku kikolo."],["Mbolea ya naitrojeni","Mbolea: naitrojeni","Mvua zikianza, sambaza NPK 25:5:5 au CAN ~g 150 kwa mti chini ya ukingo wa matawi, udongo ukiwa na unyevu, kisha tandaza matandazo juu. Usiirundike shinani."]],
+[360,["Pruning + borer check","Pest control","Cut dead, crossing and low branches with clean sharp secateurs. Check for tiny twig-borer holes; cut ~15 cm below the damage and burn the cuttings."],["Okusalira n'okukebera obuwuka","Okulwanyisa obuwuka","Sala amatabi agafudde, agasalagana n'agali wansi n'ekisala ekiyonjo. Kebera ebituli ebitono eby'obuwuka; sala cm ~15 wansi w'ekyonoonese, olyoke wokye ebikatemu."],["Kupogoa + kagua vipekecha","Kudhibiti wadudu","Kata matawi makavu, yanayovukana na ya chini kwa mkasi safi mkali. Kagua mashimo madogo ya kipekecha; kata sm ~15 chini ya uharibifu na uchome vipande."]],
+[540,["Selective picking","Harvest","Pick only fully ripe red cherries, every 2–3 weeks through the season. Green or yellow berries lower grade and price."],["Okunoga ekimu ku kimu","Okukungula","Noga ebimyufu byokka ebiwooma, buli wiiki 2–3 mu sizoni. Ebibisi oba ebya kyenvu bikendeeza omutindo n'omuwendo."],["Kuchuma kwa kuchagua","Mavuno","Chuma matunda mekundu yaliyoiva tu, kila wiki 2–3 msimu mzima. Mabichi au ya njano hushusha daraja na bei."]],
+[560,["Dry the cherries","Quality processing","Sun-dry on raised tables or tarpaulins in a layer 2–3 cm thick, turning several times a day, for 2–3 weeks to ~12% moisture. Cover at night and when it rains."],["Kaza emmwanyi","Okukola omutindo","Kaza mu njuba ku mmeeza eziri waggulu oba ku ttaaka mu layeri ya cm 2–3, ng'ozikyusakyusa emirundi egiwera buli lunaku, wiiki 2–3 okutuuka ku ~12%. Zibikke ekiro n'enkuba bw'etonnya."],["Kausha matunda ya kahawa","Usindikaji wa ubora","Kausha juani kwenye meza zilizoinuliwa au turubai kwa tabaka la sm 2–3, ukigeuza mara kadhaa kwa siku, wiki 2–3 hadi ~12% unyevu. Funika usiku na mvua inaponyesha."]]]};
+for(const k in ST){C[k].steps=ST[k].map(s=>[s[0],...s[1]]);C[k].tr=ST[k]}
+const RL={lg:{c:"Wakati: simba enkuba bw'etandika — Mar–May (Sizoni A) ne Agusito ey'enkomerero–Noovemba (Sizoni B).",w:"Ebugwanjuba: sizoni 2 — nga Mar–May ne Sep–Nov. Goberera enkuba esooka.",e:"Ebuvanjuba: sizoni 2 — nga Mar–May ne Agu–Okt. Teekateeka ettaka wiiki 3 nga tennatonnya.",n:"Obukiikakkono: sizoni emu empanvu — Apr/May okutuuka Agu. Teekateeka ettaka mu bwangu."},
+sw:{c:"Kati: panda mvua zikianza — Machi–Mei (Msimu A) na mwishoni mwa Agosti–Novemba (Msimu B).",w:"Magharibi: misimu 2 — takriban Machi–Mei na Sep–Nov. Fuata mvua za kwanza.",e:"Mashariki: misimu 2 — takriban Machi–Mei na Ago–Okt. Tayarisha shamba wiki 3 kabla ya mvua.",n:"Kaskazini: msimu mmoja mrefu — Apr/Mei hadi Ago. Tayarisha shamba mapema."}};
+// Market rows: [name, Kla, Mbr, Gulu, Mbale, Kasese, trend]  (null = no figure)
+// PRICES:START (the update_prices.py helper rewrites only this block)
+const PR={"period":"Aug 2026","url":"https://farmgainafrica.org/market-outlook-report-august2026/","rows":[
+{"id": "maize_kla", "p": "1,000–1,250", "w": "Kampala", "d": "Aug 2026", "t": "up", "k": "maize"},
+{"id": "maize_gulu", "p": "1,000", "w": "Gulu · Rakai · Kyotera", "d": "Aug 2026", "t": "", "k": "maize"},
+{"id": "maize_lira", "p": "1,100", "w": "Lira", "d": "Aug 2026", "t": "", "k": "maize"},
+{"id": "maize_arua", "p": "1,400–1,500", "w": "Arua", "d": "Aug 2026", "t": "", "k": "maize"},
+{"id": "maize_nak", "p": "1,500", "w": "Nakapiripirit (Karamoja)", "d": "Aug 2026", "t": "", "k": "maize"},
+{"id": "beans_y", "p": "3,900–4,000", "w": "Kampala", "d": "Aug 2026", "t": "up", "k": "beans"},
+{"id": "beans_s", "p": "3,600–3,800", "w": "Kampala", "d": "Aug 2026", "t": "up", "k": "beans"},
+{"id": "beans_l", "p": "3,200–3,400", "w": "Kampala", "d": "Aug 2026", "t": "up", "k": "beans"},
+{"id": "cassava_busia", "p": "1,200", "w": "Busia", "d": "Aug 2026", "t": "", "k": "cassava"},
+{"id": "gnuts", "p": "4,500–5,000", "w": "Uganda", "d": "Jul 2026", "t": "up", "k": ""},
+{"id": "dap", "p": "180,000", "w": "Uganda", "d": "Aug 2026", "t": "dn", "k": "", "n": 180000},
+{"id": "urea", "p": "250,000", "w": "Uganda", "d": "Aug 2026", "t": "up", "k": "", "n": 250000},
+{"id": "npk", "p": "140,000", "w": "Uganda", "d": "Aug 2026", "t": "dn", "k": "", "n": 140000}
+]};
+// PRICES:END
+const N=(a,b,c)=>[a,b,c],MZ=N("🌽 Maize grain (kg)","🌽 Kasooli akalu (kg)","🌽 Mahindi makavu (kg)");
+const NM={maize_kla:MZ,maize_gulu:MZ,maize_lira:MZ,maize_arua:N("🌽 Maize, old stock (kg)","🌽 Kasooli ow'edda (kg)","🌽 Mahindi ya zamani (kg)"),maize_nak:N("🌽 Maize grain, 100 kg bags (kg)","🌽 Kasooli, ensawo za kg 100 (kg)","🌽 Mahindi, magunia ya kg 100 (kg)"),
+beans_y:N("🫘 Yellow beans (kg)","🫘 Ebijanjaalo ebyenvu (kg)","🫘 Maharagwe ya njano (kg)"),beans_s:N("🫘 Short Nambale beans (kg)","🫘 Nambale ennyimpi (kg)","🫘 Nambale fupi (kg)"),beans_l:N("🫘 Long Nambale / Rosecoco (kg)","🫘 Nambale empanvu / Rosecoco (kg)","🫘 Nambale ndefu / Rosecoco (kg)"),
+cassava_busia:N("🥔 Dry cassava chips (kg)","🥔 Muwogo omukalu (kg)","🥔 Chipsi kavu za muhogo (kg)"),gnuts:N("🥜 Groundnuts (kg)","🥜 Ebinyeebwa (kg)","🥜 Karanga (kg)"),
+dap:N("🧪 DAP fertilizer (50 kg bag)","🧪 DAP (ensawo ya kg 50)","🧪 Mbolea DAP (mfuko wa kg 50)"),urea:N("🧪 Urea fertilizer (50 kg bag)","🧪 Urea (ensawo ya kg 50)","🧪 Mbolea Urea (mfuko wa kg 50)"),npk:N("🧪 NPK 17-17-17 (50 kg bag)","🧪 NPK 17-17-17 (ensawo ya kg 50)","🧪 NPK 17-17-17 (mfuko wa kg 50)")};
+const MK=PR.rows.map(r=>[NM[r.id],r.p,r.w,r.d,r.t,r.k]);
+const fp=id=>PR.rows.find(r=>r.id==id).n;C.maize.fc=fp('dap')+fp('urea');C.beans.fc=fp('dap');C.cassava.fc=2*fp('npk');
+const NR={en:"No recent price source found yet for this crop.",lg:"Tetunnaba kufuna nsibuko ya bbeeyi ey'enkya ku kirime kino.",sw:"Bado hatujapata chanzo cha bei za hivi karibuni kwa zao hili."};
+const MSf=()=>({en:`Source: Farmgain Africa, ${PR.period}`,lg:`Ensibuko: Farmgain Africa, ${PR.period}`,sw:`Chanzo: Farmgain Africa, ${PR.period}`}[L]);
+const FPF=()=>{const v=`DAP UGX ${f(fp('dap'))} · Urea UGX ${f(fp('urea'))} · NPK 17-17-17 UGX ${f(fp('npk'))}`;return {en:`Fertilizer prices (50 kg bag, Farmgain ${PR.period}): ${v}.`,lg:`Ebbeeyi z'ebigimusa (ensawo ya kg 50, Farmgain ${PR.period}): ${v}.`,sw:`Bei za mbolea (mfuko wa kg 50, Farmgain ${PR.period}): ${v}.`}[L]};
+const MSRCf=()=>{const A=`<a href="${PR.url}" target="_blank" rel="noopener">`;return {en:`Source: ${A}Farmgain Africa — Market Outlook Report, ${PR.period}</a>. Each row shows its own month. Prices change weekly; check farmgainafrica.org for the latest. No recent source found yet for: matooke, coffee, rice, soybeans, cassava flour.`,lg:`Ensibuko: ${A}Farmgain Africa — Alipoota y'Akatale, ${PR.period}</a>. Buli lunyiriri lulaga omwezi gwalwo. Ebbeeyi zikyuka buli wiiki; laba farmgainafrica.org ez'omuggya. Tetunnaba kufuna nsibuko empya ku: ebitooke, emmwanyi, omuceere, soya, obuwunga bwa muwogo.`,sw:`Chanzo: ${A}Farmgain Africa — Ripoti ya Soko, ${PR.period}</a>. Kila safu inaonyesha mwezi wake. Bei hubadilika kila wiki; angalia farmgainafrica.org kwa za hivi karibuni. Bado hatujapata chanzo cha hivi karibuni cha: matooke, kahawa, mchele, soya, unga wa muhogo.`}[L]};
+const TR={up:["▲ Rising","up"],dn:["▼ Falling","dn"],flat:["● Stable",""]};
+
+const QC=[["Maize","Perfect moisture & shelling","Dry on a clean tarpaulin, never bare soil, to 13.5% moisture. Shell without crushing kernels — broken seed coats invite rot.","13.5% target",0],
+["Aflatoxin hazard","Never store grain wet","Wet grain grows mould that makes aflatoxin, a poison. Millers reject mouldy grain. Look for grey-green dust on kernels and discard affected grain.","Reject mould",1],
+["Beans","Hermetic storage vs weevils","Put well-dried beans in PICS hermetic bags or airtight containers. Lack of air stops weevils (kayidula) without insecticides.","No insecticides",0]];
+const SR=[["MAAIF — Ministry of Agriculture, Animal Industry & Fisheries","Official policy, disease alerts and farmer services.","https://www.agriculture.go.ug"],["NARO Uganda","Research, improved crop varieties and pest management.","https://www.naro.go.ug"],
+["Farmgain Africa","Market information service for commodity prices in East Africa.","https://www.farmgainafrica.com"],["Kilimo Trust","Regional agricultural trade and value-chain development.","https://www.kilimotrust.org"]];
+
+// ---- Tabs & language
+const TABS=["plan","market","quality","ask","src"];
+function tabs(on){$('tabs').innerHTML=TABS.map(x=>`<button data-t="${x}" class="${x==on?'on':''}">${ic(TI[x])} ${ne(t('t_'+x))}</button>`).join('');
+ TABS.forEach(x=>$('s-'+x).classList.toggle('hidden',x!=on))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tabs(b.dataset.t)};
+Q('.lg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;Q('.lg button').forEach(x=>x.classList.toggle('on',x==b));i18n()});
+function i18n(){const on=(document.querySelector('#tabs .on')||{dataset:{t:'plan'}}).dataset.t;
+ Q('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));$('ci').placeholder=t('ask_ph');tabs(on);selects();plan();stat();chips();mode();authUI();authMode();
+ if(!$('chat').children.length)say('b',t('hi'))}
+
+// ---- Planner
+$('crop').innerHTML=Object.keys(C).map(k=>`<option value="${k}">${C[k].n}</option>`).join('');
+$('dt').value=new Date().toISOString().slice(0,10);
+['crop','reg','dt'].forEach(i=>$(i).onchange=plan);$('ac').oninput=plan;
+function plan(){const k=$('crop').value,c=C[k],a=+$('ac').value,d=new Date($('dt').value+'T00:00'),td=new Date();td.setHours(0,0,0,0);
+ $('acv').textContent=a;$('rtip').textContent=(RL[L]||RG)[$('reg').value];
+ $('est').innerHTML=[[t('seed'),G(SN,k,c.seed),`${f(c.sr*a)} ${(UN[L]||{})[c.su]||c.su} • UGX ${f(c.sr*c.sp*a)}`],[t('fert'),G(FN,k,c.fert),`${c.fb*a} ${BG[L]||'bags'} • UGX ${f(c.fc*a)}`],[t('yld'),G(YL,k,c.y),`${t('rev')}: UGX ${M(c.r[0]*a)}–${M(c.r[1]*a)}`]]
+ .map(x=>`<div class="est"><p class="m">${x[0]}</p><p><b>${x[1]}</b></p><p class="v">${x[2]}</p></div>`).join('');
+ $('tlh').textContent=`${cn(k)} — ${a} ${AC[L]}`;
+ let n=0;$('steps').innerHTML=c.tr.map((s,i)=>{const x=s[{en:1,lg:2,sw:3}[L]],dd=new Date(d);dd.setDate(dd.getDate()+s[0]);const key=k+i,ck=!!S[key];if(ck)n++;
+ return `<div class="st ${ck?'ok':''} ${!ck&&dd<=td?'late':''}"><input type="checkbox" ${ck?'checked':''} data-k="${key}"><div><div class="sh"><b>${x[0]}</b><span class="tg">${x[1]}</span><span class="dt">${L=='sw'?dd.toLocaleDateString('sw-KE',{day:'numeric',month:'short',year:'numeric'}):L=='lg'?dd.toLocaleDateString('en-GB'):dd.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span></div><p>${x[2]}</p></div></div>`}).join('');
+ $('pn').textContent=`${n}/${c.steps.length}`;$('pb').style.width=n/c.steps.length*100+'%'}
+$('steps').onchange=e=>{if(e.target.dataset.k){S[e.target.dataset.k]=e.target.checked;sv();plan();stepSave(e.target.dataset.k,e.target.checked)}};
+
+// ---- Static sections
+function stat(){
+ $('mb').innerHTML=MK.map(r=>`<tr><td><b>${ne(r[0][{en:0,lg:1,sw:2}[L]])}</b></td><td>UGX ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4]?TR[r[4]][1]:''}"><b>${r[4]?((TRL[L]||{})[r[4]]||TR[r[4]][0]):'—'}</b></td></tr>`).join('');$('msrc').innerHTML=MSRCf();
+ $('qc').innerHTML=(QL[L]||QC).map(q=>`<div class="card q ${q[4]?'bad':''}"><span class="tg">${q[0]}</span><h3 style="margin-top:8px">${q[1]}</h3><p class="m">${q[2]}</p><b>${q[3]}</b></div>`).join('');
+ $('sc2').innerHTML=SR.map((s,i)=>`<div class="card"><h3>${s[0]}</h3><p class="m">${(SL[L]||[])[i]||s[1]}</p><a href="${s[2]}" target="_blank" rel="noopener">${t('visit')} ↗</a></div>`).join('')}
+
+// ---- Bwana Shamba (offline advisor + optional Gemini)
+const CK={maize:/maize|kasooli|kasoli|mahindi/,beans:/bean|bijanjaalo|nambale|banja|maharagwe/,matooke:/matooke|banana|ebitooke|ndizi|mgomba/,cassava:/cassava|muogo|muwogo|muhogo/,coffee:/coffee|kawa|emmwanyi|kahawa/};
+
+const G=(X,k,d)=>(X[L]||{})[k]||d,cn=k=>G(CN,k,C[k].n);
+const CN={lg:{maize:"Kasooli",beans:"Ebijanjaalo",matooke:"Ebitooke (Matooke)",cassava:"Muwogo",coffee:"Emmwanyi (Robusta)"},sw:{maize:"Mahindi",beans:"Maharagwe",matooke:"Ndizi za kupika (Matooke)",cassava:"Muhogo",coffee:"Kahawa (Robusta)"}};
+const YL={lg:{maize:"Ensawo 15–20 (≈ttani 1.5–2) mu ka",beans:"Ensawo 6–10 (kg 600–1,000) mu ka",matooke:"Ebikuta 400–500 mu ka buli mwaka",cassava:"Ttani 8–12 ez'emmere embisi mu ka",coffee:"Kg 2,000–3,000 ez'ebimyufu mu ka"},sw:{maize:"Magunia 15–20 (≈tani 1.5–2)/ekari",beans:"Magunia 6–10 (kg 600–1,000)/ekari",matooke:"Mikungu 400–500/ekari kwa mwaka",cassava:"Tani 8–12 za mizizi mibichi/ekari",coffee:"Kg 2,000–3,000 za matunda mekundu/ekari"}};
+const FN={lg:{matooke:"Obusa + NPK / MOP",coffee:"Kompositi + NPK 25:5:5"},sw:{matooke:"Samadi + NPK / MOP",coffee:"Mboji + NPK 25:5:5"}};
+const SN={lg:{matooke:"Ebisimbe ebiyonjo (tissue-culture)",cassava:"Ebikoola bya NAROCASS 1 / NASE 14",coffee:"Ebimera bya clonal (biziyiza obulwadde)"},sw:{matooke:"Miche safi ya tissue-culture",cassava:"Vipandikizi vya NAROCASS 1 / NASE 14",coffee:"Miche ya clonal (inayostahimili mnyauko)"}};
+const UN={lg:{suckers:"ebisimbe",bags:"ensawo",plantlets:"ebimera"},sw:{suckers:"miche",bags:"magunia",plantlets:"miche"}},BG={lg:"ensawo",sw:"mifuko"},AC={en:"ac",lg:"ka",sw:"ekari"};
+const RN={en:["Central / Buganda","Western","Eastern / Busoga / Elgon","Northern / Karamoja"],lg:["Wakati / Buganda","Ebugwanjuba","Ebuvanjuba / Busoga / Elgon","Obukiikakkono / Karamoja"],sw:["Kati / Buganda","Magharibi","Mashariki / Busoga / Elgon","Kaskazini / Karamoja"]};
+const TRL={lg:{up:"▲ Zeeyongera",dn:"▼ Zikka",flat:"● Tezikyuka"},sw:{up:"▲ Inapanda",dn:"▼ Inashuka",flat:"● Imara"}};
+function selects(){const v=$('crop').value,r=$('reg').value;$('crop').innerHTML=Object.keys(C).map(k=>`<option value="${k}">${cn(k)}</option>`).join('');$('crop').value=v;
+ $('reg').innerHTML=['c','w','e','n'].map((x,i)=>`<option value="${x}">${RN[L][i]}</option>`).join('');$('reg').value=r}
+const QL={lg:[["Kasooli","Obunnyogovu obutuufu n'okusekula","Kaza ku ttaaka ennyonjo, si ku ttaka, okutuuka ku 13.5% obunnyogovu. Ssekula nga tomenya nsigo — ensigo ezimenyese zivunda mangu.","Ekigendererwa 13.5%",0],["Obulabe bwa aflatoxin","Tosiba mmere nnyogovu","Emmere ennyogovu ereeta ebikuta ebikola obutwa (aflatoxin). Abasuubuzi bagaana emmere erina ebikuta. Kebera enfuufu eya kiragala-kya-kitaka ku nsigo; ziggyewo.","Ggyawo ebikuta",1],["Ebijanjaalo","Okutereka awatali mpewo okuziyiza obuwuka","Kaza obulungi ebijanjaalo, obitereke mu nsawo za PICS oba ebibbo ebitayingiza mpewo. Awatali mpewo, obuwuka (kayidula) bufa awatali ddagala.","Tewali ddagala",0]],
+sw:[["Mahindi","Unyevu sahihi na kumenya","Kausha kwenye turubai safi, si udongoni, hadi unyevu 13.5%. Menya bila kuvunja punje — punje zilizovunjika huoza haraka.","Lengo 13.5%",0],["Hatari ya aflatoxin","Usihifadhi nafaka mbichi","Nafaka yenye unyevu hukuza ukungu unaozalisha sumu (aflatoxin). Wanunuzi hukataa nafaka yenye ukungu. Angalia vumbi la kijivu-kijani kwenye punje; zitupe.","Kataa ukungu",1],["Maharagwe","Hifadhi isiyopitisha hewa dhidi ya wadudu","Kausha maharagwe vizuri, hifadhi kwenye mifuko ya PICS au vyombo visivyopitisha hewa. Kukosa hewa huua wadudu (kayidula) bila dawa.","Bila dawa",0]]};
+const SL={lg:["Enkola, amateeka, okulabula ku ndwadde n'obuyambi eri abalimi.","Okunoonyereza, ebika by'ebirime ebirungi n'okulwanyisa obuwuka.","Empeereza y'amawulire g'obutale: ebeeyi z'ebintu mu East Africa.","Okukulaakulanya obusuubuzi n'enkola z'obulimi mu kitundu."],
+sw:["Sera rasmi, tahadhari za magonjwa na huduma kwa wakulima.","Utafiti, mbegu bora na udhibiti wa wadudu.","Huduma ya taarifa za soko: bei za bidhaa Afrika Mashariki.","Kukuza biashara ya kilimo ya kikanda na minyororo ya thamani."]};
+const CH={en:["Tusimba di ebijanjaalo?","When do we harvest?","How do I apply DAP and Urea?","Pest control tips","Maize prices"],lg:["Tusimba tutya ebijanjaalo?","Tukungula ddi?","Nteeka ntya DAP ne Urea?","Okulwanyisa obuwuka","Ebeeyi ya kasooli"],sw:["Tunapandaje maharagwe?","Tunavuna lini?","Naweka vipi DAP na Urea?","Kudhibiti wadudu","Bei za mahindi"]};
+const chips=()=>{$('chips').innerHTML=CH[L].map(x=>`<button class="chip" type="button">${x}</button>`).join('')};
+const MD={en:["🤖 Answers by Claude AI. You may be asked for permission the first time.","Offline advisor. Claude AI answers only when this page is opened inside claude.ai."],lg:["🤖 Eby'okuddamu bya Claude AI. Oyinza okusabibwa olukusa omulundi ogusooka.","Omuyambi atali ku mukutu. Claude AI akola kiggulwa mu claude.ai."],sw:["🤖 Majibu kutoka Claude AI. Unaweza kuombwa ruhusa mara ya kwanza.","Mshauri wa nje ya mtandao. Claude AI hufanya kazi ukifungua ukurasa huu ndani ya claude.ai."]};
+const mode=()=>{$('mode').textContent=ne(MD[L][SP?0:1])};
+const HV={lg:{maize:"nnaku 110–125 oluvannyuma lw'okusimba",beans:"nnaku 60–75",matooke:"emyezi 10–12",cassava:"emyezi 10–12",coffee:"emyezi ~18, olwo emirundi 2 mu mwaka"},sw:{maize:"siku 110–125 baada ya kupanda",beans:"siku 60–75",matooke:"miezi 10–12",cassava:"miezi 10–12",coffee:"miezi ~18, kisha mara 2 kwa mwaka"}};
+const LB={en:{hv:"Harvest timing",pl:"Planting window",st:"start of the rains",fe:"Fertilizer",bg:"bags/acre in total",sd:"Seed",yl:"Yield",ho:"Harvest",ind:"Indicative only — see the Markets tab.",tr:'Try: "When do we harvest?", "How to apply DAP?", "Tusimba di ebijanjaalo?"',kl:"Kampala"},
+lg:{hv:"Obudde bw'okukungula",pl:"Ekiseera ky'okusimba",st:"enkuba we etandikira",fe:"Ekigimusa",bg:"ensawo/ka bwonna",sd:"Ensigo",yl:"Ebikungulwa",ho:"Okukungula",ind:"Ebibalirirwa byokka — laba ekitundu ky'Akatale.",tr:'Gezaako: "Tukungula ddi?", "Nteeka ntya DAP?"',kl:"Kampala"},
+sw:{hv:"Wakati wa kuvuna",pl:"Wakati wa kupanda",st:"mwanzo wa mvua",fe:"Mbolea",bg:"mifuko/ekari kwa jumla",sd:"Mbegu",yl:"Mavuno",ho:"Mavuno",ind:"Makadirio tu — tazama kichupo cha Masoko.",tr:'Jaribu: "Tunavuna lini?", "Naweka vipi DAP?"',kl:"Kampala"}};
+function local(q){q=q.toLowerCase();const I={en:1,lg:2,sw:3}[L],l=LB[L],k=Object.keys(CK).find(x=>CK[x].test(q))||$('crop').value,c=C[k],H0=`**${cn(k)}**\n`;
+ const pick=re=>c.tr.filter(s=>re.test(s[1][1])).map(s=>`• **${s[I][0]}:** ${s[I][2]}`).join('\n'),hv=(HV[L]||{})[k]||c.h;
+ if(/harvest|havest|kungula|ready|vuna|mavuno/.test(q))return H0+`• **${l.hv}:** ${hv}.\n`+pick(/harvest|post|storage|processing/i);
+ if(/\b(plant|sow|simba|tusimba|season|calendar|panda|kupanda|msimu)/.test(q))return H0+`• **${l.pl}:** ${l.st}.\n• ${(RL[L]||RG)[$('reg').value]}\n• ${c.tr[0][I][2]}`;
+ if(/dap|urea|fertili|gimusa|npk|manure|mbolea|obusa|samadi/.test(q))return H0+`• **${l.fe}:** ${G(FN,k,c.fert)} (~${c.fb} ${l.bg}).\n`+pick(/fertilizer/i)+`\n• ${FPF()}`;
+ if(/pest|armyworm|weevil|kayidula|disease|wilt|mold|mould|aflatoxin|wadudu|buwuka|obulwadde|ugonjwa/.test(q))return H0+pick(/pest|protect|disease|guard|sanit|storage/i);
+ if(/price|market|katale|biwendo|owino|ugx|bei|soko|beeyi/.test(q)){const r=MK.filter(m=>m[5]==k);return H0+(r.length?r.map(m=>`• ${ne(m[0][I-1])}: UGX ${m[1]} — ${m[2]}, ${m[3]}`).join('\n'):`• ${NR[L]}`)+`\n_${MSf()}. ${l.ind}_`}
+ return H0+`• **${l.sd}:** ${G(SN,k,c.seed)}\n• **${l.fe}:** ${G(FN,k,c.fert)}\n• **${l.yl}:** ${G(YL,k,c.y)}\n• **${l.ho}:** ${hv}\n_${l.tr}_`}
+const fmt=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/^[-*] /gm,'• ').replace(/\n/g,'<br>');
+function fill(d,t){d.innerHTML=fmt(t);$('chat').scrollTop=1e6}
+function say(w,txt){const d=document.createElement('div');d.className='msg '+w;if(w=='u')d.textContent=txt;else d.innerHTML=fmt(txt);$('chat').appendChild(d);$('chat').scrollTop=1e6;return d}
+async function ask(q){say('u',q);H.push({role:'user',content:q});
+ if(SP){const c=C[$('crop').value],SYS=`You are Bwana Shamba, a practical agricultural extension assistant for Ugandan smallholder farmers. Reply in the language of the farmer's last message (English, Luganda or Swahili; the app language is ${L}). Be concise (under 150 words), use short bullet points, and give concrete measurements and UGX amounts where useful. If unsure, say so. For diagnosis, pesticide choice and doses, tell the farmer to confirm with their district agricultural officer. Do not invent market prices: prices in this app are indicative only. The farmer is currently viewing: ${c.n}; region note: ${RG[$('reg').value]}`;
+ let m=H.slice(-7);while(m.length&&m[0].role!='user')m.shift();m=m.map(x=>({...x}));m[0].content=SYS+'\n\nFarmer: '+m[0].content;
+ const d=say('b','…');let r='';
+ try{const o=await SP(m,{cache:false,onText:({text})=>{if(text)fill(d,text)}});r=o.text}catch(e){r=''}
+ if(r){fill(d,r);H.push({role:'assistant',content:r});return}d.remove()}
+ say('b',local(q))}
+(async()=>{try{if(window.claude&&claude.use)SP=await claude.use('sample')}catch(e){}mode()})();
+$('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(v){$('ci').value='';ask(v)}};
+$('chips').onclick=e=>{if(e.target.className=='chip')ask(e.target.textContent)};
+
+// ================= Icons (inline SVG, no emoji) =================
+const IC={calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`,TI={plan:'calendar',market:'chart',quality:'shield',ask:'chat',src:'link'};
+function ne(x){return x.replace(/^[^\p{L}\p{N}]+/u,'')}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// ================= Accounts + progress sync (Supabase) =================
+const CFG=window.MSHAMBA||{};let sb=null,USER=null,GD={},AM='in',gt;
+function loadSB(cb){const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';e.onload=cb;document.head.appendChild(e)}
+function initAuth(){authUI();if(!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY))return;
+ loadSB(()=>{try{sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){return}authMode();
+ sb.auth.onAuthStateChange((_e,x)=>setTimeout(()=>setUser(x&&x.user||null),0));loadPrices()})}
+function authUI(){const a=$('acct');a.innerHTML=USER?`<span class="m" style="color:#a7f3d0">${ic('user')} ${esc((USER.user_metadata&&USER.user_metadata.full_name)||USER.email)}</span> <button class="lb" id="so">${ic('logout')} ${t('a_out')}</button>`:`<button class="lb" id="si">${ic('user')} ${t('a_in')}</button>`;
+ if($('so'))$('so').onclick=()=>sb.auth.signOut();if($('si'))$('si').onclick=()=>{AM='in';$('auth').classList.remove('hidden');$('a_lang').value=L;authMode()}}
+function authMode(){const up=AM=='up';$('upf').classList.toggle('hidden',!up);$('consent').classList.toggle('hidden',!up);$('m-in').classList.toggle('on',!up);$('m-up').classList.toggle('on',up);
+ $('asub').textContent=t(up?'a_up':'a_in');$('asub').disabled=!sb;$('amsg').textContent=sb?'':t('a_off');$('a_pass').autocomplete=up?'new-password':'current-password'}
+$('m-in').onclick=()=>{AM='in';authMode()};$('m-up').onclick=()=>{AM='up';authMode()};$('a_lang').onchange=()=>document.querySelector('[data-l='+$('a_lang').value+']').click();$('aclose').onclick=()=>$('auth').classList.add('hidden');
+$('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;const m=$('amsg'),em=$('a_mail').value.trim(),pw=$('a_pass').value;m.textContent='…';
+ try{if(AM=='up'){if(!$('a_cons').checked){m.textContent=t('a_cons');return}
+  const r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('a_name').value.trim(),phone:$('a_phone').value.trim(),district:$('a_dist').value.trim(),language:$('a_lang').value,consent:true}}});
+  if(r.error)throw r.error;if(r.data.session)$('auth').classList.add('hidden');else m.textContent=t('a_check')}
+ else{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;$('auth').classList.add('hidden')}}
+ catch(x){m.textContent=t('a_err')+' '+x.message}};
+async function setUser(u){USER=u;GD={};if(u)await loadMine();else{try{S=JSON.parse(localStorage.getItem('msh_s')||'{}')}catch(e){S={}}}authUI();plan()}
+async function loadMine(){try{
+ const pr=(await sb.from('profiles').select('language').eq('id',USER.id).single()).data;if(pr&&pr.language&&pr.language!=L)document.querySelector('[data-l='+pr.language+']').click();
+ const g=(await sb.from('gardens').select('*')).data||[],p=(await sb.from('step_progress').select('garden_id,step_index,done')).data||[],by={};
+ g.forEach(x=>{GD[x.crop]=x;by[x.id]=x.crop});S={};p.forEach(r=>{if(r.done&&by[r.garden_id])S[by[r.garden_id]+r.step_index]=true});useGarden()}catch(e){}}
+function useGarden(){const g=GD[$('crop').value];if(g){$('ac').value=g.acres;$('dt').value=g.planting_date;$('reg').value=g.region}}
+async function pushNow(k){const r=await sb.from('gardens').upsert({user_id:USER.id,crop:k,acres:+$('ac').value,region:$('reg').value,planting_date:$('dt').value||new Date().toISOString().slice(0,10)},{onConflict:'user_id,crop'}).select().single();if(r.data)GD[r.data.crop]=r.data;return r.data}
+async function stepSave(key,done){if(!sb||!USER)return;try{const k=key.replace(/\d+$/,''),i=+key.match(/\d+$/)[0],g=GD[k]||await pushNow(k);if(!g)return;
+ await sb.from('step_progress').upsert({garden_id:g.id,user_id:USER.id,step_index:i,done,done_at:done?new Date().toISOString():null},{onConflict:'garden_id,step_index'})}catch(e){}}
+const pushSoon=()=>{if(!USER||!GD[$('crop').value])return;clearTimeout(gt);gt=setTimeout(()=>pushNow($('crop').value).catch(()=>{}),700)};
+$('crop').addEventListener('change',()=>{useGarden();plan()});['reg','dt'].forEach(i=>$(i).addEventListener('change',pushSoon));$('ac').addEventListener('input',pushSoon);
+async function loadPrices(){if(!sb)return;try{const d=(await sb.from('prices').select('*').order('sort')).data;if(!d||!d.length)return;
+ PR.rows=d.map(r=>({id:r.id,p:r.p,w:r.w||'',d:r.d||'',t:r.t||'',k:r.k||'',n:r.n}));PR.period=(d.find(r=>r.k=='maize'&&r.d)||d[0]).d||PR.period;PR.url=(d.find(r=>r.source_url)||{}).source_url||PR.url;
+ MK.length=0;PR.rows.forEach(r=>MK.push([NM[r.id]||[r.id,r.id,r.id],r.p,r.w,r.d,r.t,r.k]));C.maize.fc=fp('dap')+fp('urea');C.beans.fc=fp('dap');C.cassava.fc=2*fp('npk');stat();plan()}catch(e){}}
+i18n();
+initAuth();
+</script>
+</body>
+</html>
