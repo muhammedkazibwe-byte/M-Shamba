@@ -40,7 +40,7 @@ def load(view: str) -> pd.DataFrame:
 st.sidebar.button("Sign out", on_click=lambda: st.session_state.pop("sb"))
 if st.sidebar.button("Refresh data"):
     st.cache_data.clear()
-tab1, tab2, tab3, tab4 = st.tabs(["Overview", "Farmers", "Garden progress", "Prices"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Farmers", "Garden progress", "Prices", "Growth"])
 
 farmers = load("farmer_summary")
 farmers = farmers[farmers["role"] == "farmer"] if not farmers.empty else farmers
@@ -96,3 +96,20 @@ with tab4:
                 rows.append(r)
         sb.table("prices").upsert(rows).execute()
         st.success(f"Saved {len(rows)} rows. Farmers see the change on their next page load.")
+
+with tab5:
+    try:
+        daily, weekly = load("user_growth_daily"), load("active_farmers_weekly")
+    except Exception:
+        st.info("Run growth.sql in Supabase first, then press Refresh data.")
+    else:
+        if daily.empty:
+            st.info("No farmers yet.")
+        else:
+            st.subheader("Total farmers")
+            st.line_chart(daily.set_index("day")["total_farmers"])
+            st.subheader("New farmers per day")
+            st.bar_chart(daily.set_index("day")["new_farmers"])
+        if not weekly.empty:
+            st.subheader("Active farmers per week")
+            st.bar_chart(weekly.set_index("week")["active_farmers"])
