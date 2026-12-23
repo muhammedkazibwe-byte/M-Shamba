@@ -1,10 +1,32 @@
-"""M-Shamba admin dashboard (Streamlit). Admins sign in with their M-Shamba account."""
+"""M-Shamba: the farmer app (sign up / sign in) and the admin dashboard on one link."""
+import json
+import re
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 from supabase import create_client
 
-st.set_page_config(page_title="M-Shamba admin", page_icon="🌱", layout="wide")
+st.set_page_config(page_title="M-Shamba", page_icon="🌱", layout="wide")
 URL, KEY = st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_ANON_KEY"]   # public (anon) key only
+
+page = st.sidebar.radio("Open", ["Farmer app", "Admin"])
+if page == "Farmer app":
+    here = Path(__file__).resolve().parent
+    src = next((f for f in (here / "index.html", here.parent / "index.html") if f.exists()), None)
+    if src is None:
+        st.error("index.html was not found. Upload it to the top level of your GitHub repo.")
+        st.stop()
+    # Give the farmer app the same Supabase project as the dashboard
+    keys = json.dumps({"SUPABASE_URL": URL, "SUPABASE_ANON_KEY": KEY})
+    app = re.sub(r"window\.MSHAMBA\s*=\s*\{.*?\};", lambda m: f"window.MSHAMBA={keys};",
+                 src.read_text(encoding="utf-8"), count=1)
+    if hasattr(st, "iframe"):
+        st.iframe(app, height=900)
+    else:
+        import streamlit.components.v1 as components
+        components.html(app, height=900, scrolling=True)
+    st.stop()
 
 
 def sign_in():
@@ -40,7 +62,7 @@ def load(view: str) -> pd.DataFrame:
 st.sidebar.button("Sign out", on_click=lambda: st.session_state.pop("sb"))
 if st.sidebar.button("Refresh data"):
     st.cache_data.clear()
-tab1, tab2, tab3, tab4 = st.tabs(["Overview", "Farmers", "Garden progress", "Prices"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Farmers", "Garden progress", "Prices", "Growth"])
 
 farmers = load("farmer_summary")
 farmers = farmers[farmers["role"] == "farmer"] if not farmers.empty else farmers
@@ -96,3 +118,20 @@ with tab4:
                 rows.append(r)
         sb.table("prices").upsert(rows).execute()
         st.success(f"Saved {len(rows)} rows. Farmers see the change on their next page load.")
+
+with tab5:
+    try:
+        daily, weekly = load("user_growth_daily"), load("active_farmers_weekly")
+    except Exception:
+        st.info("Run growth.sql in Supabase first, then press Refresh data.")
+    else:
+        if daily.empty:
+            st.info("No farmers yet.")
+        else:
+            st.subheader("Total farmers")
+            st.line_chart(daily.set_index("day")["total_farmers"])
+            st.subheader("New farmers per day")
+            st.bar_chart(daily.set_index("day")["new_farmers"])
+        if not weekly.empty:
+            st.subheader("Active farmers per week")
+            st.bar_chart(weekly.set_index("week")["active_farmers"])
