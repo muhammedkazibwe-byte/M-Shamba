@@ -35,6 +35,16 @@ if page == "Farmer app":
     keys = json.dumps({"SUPABASE_URL": URL, "SUPABASE_ANON_KEY": KEY})
     app = re.sub(r"window\.MSHAMBA\s*=\s*\{.*?\};", lambda m: f"window.MSHAMBA={keys};",
                  src.read_text(encoding="utf-8"), count=1)
+    # Let the farmer app fill the whole screen, especially on phones
+    st.markdown("""<style>
+    [data-testid="stMainBlockContainer"],.block-container{padding:3rem 0 0!important;max-width:100%!important}
+    [data-testid="stMain"] [data-testid="stVerticalBlock"]{gap:0}
+    [data-testid="stHeader"]{height:3rem;background:#064e3b}
+    [data-testid="stHeader"] button,[data-testid="stHeader"] button *{color:#fff!important}
+    [data-testid="stMain"] [data-testid="stElementContainer"]:has(style){display:none}
+    iframe{display:block;width:100%!important;height:calc(100vh - 3rem)!important;height:calc(100dvh - 3rem)!important;border:0}
+    [data-testid="stElementContainer"]:has(iframe){height:auto!important}
+    </style>""", unsafe_allow_html=True)
     if hasattr(st, "iframe"):
         st.iframe(app, height=900)
     else:
