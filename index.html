@@ -341,14 +341,14 @@ function authUI(){const a=$('acct');a.innerHTML=USER?`<span class="m" style="col
  if($('so'))$('so').onclick=()=>sb.auth.signOut();if($('si'))$('si').onclick=()=>openAuth('in');$('hero-wrap').classList.toggle('hidden',!!USER)}
 function openAuth(m){AM=m;$('auth').classList.remove('hidden');$('a_lang').value=L;authMode()}
 function authMode(){const up=AM=='up';$('upf').classList.toggle('hidden',!up);$('consent').classList.toggle('hidden',!up);$('m-in').classList.toggle('on',!up);$('m-up').classList.toggle('on',up);
- $('asub').textContent=t(up?'a_up':'a_in');$('asub').disabled=!sb;$('amsg').textContent=sb?'':t('a_off');$('a_pass').autocomplete=up?'new-password':'current-password'}
+ $('asub').textContent=t(up?'a_up':'a_in');$('asub').disabled=!sb;$('amsg').textContent='';$('a_pass').autocomplete=up?'new-password':'current-password'}
 $('m-in').onclick=()=>{AM='in';authMode()};$('m-up').onclick=()=>{AM='up';authMode()};$('a_lang').onchange=()=>document.querySelector('[data-l='+$('a_lang').value+']').click();$('h-up').onclick=()=>openAuth('up');$('h-go').onclick=()=>{tabs('plan');$('s-plan').scrollIntoView({behavior:'smooth'})};$('aclose').onclick=()=>$('auth').classList.add('hidden');
-$('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;const m=$('amsg'),em=$('a_mail').value.trim(),pw=$('a_pass').value;m.textContent='…';
+$('af').onsubmit=async e=>{e.preventDefault();if(!sb||$('asub').disabled)return;$('asub').disabled=true;const m=$('amsg'),em=$('a_mail').value.trim(),pw=$('a_pass').value;m.textContent='…';
  try{if(AM=='up'){if(!$('a_cons').checked){m.textContent=t('a_cons');return}
   const r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('a_name').value.trim(),phone:$('a_phone').value.trim(),district:$('a_dist').value.trim(),language:$('a_lang').value,consent:true}}});
   if(r.error)throw r.error;if(r.data.session)$('auth').classList.add('hidden');else m.textContent=t('a_check')}
  else{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;$('auth').classList.add('hidden')}}
- catch(x){m.textContent=t('a_err')+' '+x.message}};
+ catch(x){m.textContent=t('a_err')+' '+x.message}finally{$('asub').disabled=false}};
 // Signup/login comes first; a signed-in farmer goes straight to the app.
 function openApp(){$('auth').classList.remove('gate','wait');$('auth').classList.add('hidden')}
 function gate(u){if(u)return openApp();const a=$('auth');if(a.classList.contains('gate')&&!a.classList.contains('wait'))return;a.classList.add('gate');a.classList.remove('wait');openAuth('up')}
