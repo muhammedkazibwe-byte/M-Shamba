@@ -2,7 +2,7 @@
 
 ```
 index.html            the farmer app (signup, planner, markets, chat). Hosted on GitHub Pages
-logo.svg, favicon.svg brand files
+logo.svg, favicon.svg, brand/   logo files (SVG for the web, PNG for social media and printing)
 supabase/schema.sql   the database: tables, access rules, monitoring views, starting prices
 admin/                Streamlit dashboard for you: farmers, progress, prices (deploy on Streamlit Cloud)
 tools/                optional price helper (only needed if you do NOT use the database for prices)
@@ -33,6 +33,19 @@ update public.profiles set role = 'admin' where id = (select id from auth.users 
 2. Advanced settings > Secrets, paste (see `admin/.streamlit/secrets.toml.example`):
    `SUPABASE_URL = "..."` and `SUPABASE_ANON_KEY = "..."`
 3. Open the app and sign in with your admin account.
+
+## Crops (9)
+Maize, beans, matooke, cassava, coffee, **groundnuts, sweet potato, soybeans, sorghum**. Each has 6 dated steps in English, Luganda and Swahili.
+- The four newest crops are Claude's work from general agronomy knowledge. Their yields, revenue ranges and seed costs are rough estimates, and an extension officer (or NARO guidance) should review every step before farmers rely on them.
+- Already ran an earlier `schema.sql`? Run the new one again. It is safe to repeat, and it adds the new crops to the database.
+- Fertilizer cost in the planner uses the middle of Farmgain's latest range for a 50 kg bag (UGX 150,000–180,000, Nov 2026), times the bags each crop needs.
+
+## Prices
+- Shown prices come from Farmgain Africa: the November 2026 report where it gave a figure (Kampala maize and beans, matooke, fertilizer), and older rows (Aug/Jul 2026) clearly labelled with their month. Update them monthly in the Streamlit **Prices** tab.
+- `tools/update_prices.py` was written for the August 2026 report layout. The November report words things differently (for example fertilizer is now one range, not a table), so the script may not read it. Treat it as experimental, check what it proposes, or enter prices by hand.
+
+## Photo
+The photo on the home banner is one of the images you uploaded. Make sure you have the right to use it publicly.
 
 ## What you can monitor
 - **Farmers** tab: every signed-up farmer, district, language, when they joined, gardens, average progress, last activity.

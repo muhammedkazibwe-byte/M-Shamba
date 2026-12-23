@@ -13,13 +13,17 @@ create table if not exists public.profiles (
 create table if not exists public.gardens (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,
-  crop text not null check (crop in ('maize','beans','matooke','cassava','coffee')),
+  crop text not null check (crop in ('maize','beans','matooke','cassava','coffee','groundnuts','sweetpotato','soybeans','sorghum')),
   acres numeric not null default 1 check (acres between 0.5 and 20),
   region text not null default 'c' check (region in ('c','w','e','n')),
   planting_date date not null default current_date,
   created_at timestamptz not null default now(),
   unique (user_id, crop)
 );
+
+-- If you ran an older version of this file, this widens the crop list to include the new crops.
+alter table public.gardens drop constraint if exists gardens_crop_check;
+alter table public.gardens add constraint gardens_crop_check check (crop in ('maize','beans','matooke','cassava','coffee','groundnuts','sweetpotato','soybeans','sorghum'));
 
 create table if not exists public.step_progress (
   garden_id uuid not null references public.gardens(id) on delete cascade,
@@ -113,22 +117,26 @@ group by p.id;
 revoke all on public.farmer_progress, public.farmer_summary from anon;
 grant select on public.farmer_progress, public.farmer_summary to authenticated;
 
--- Starting prices (Farmgain Africa, Aug 2026; groundnuts Jul 2026). Edit later from the admin dashboard.
+-- Starting prices (Farmgain Africa: Nov 2026 where available; older rows show their own month).
+-- After the first run, edit prices from the admin dashboard; re-running this file will not overwrite your edits.
 insert into public.prices (id,p,w,d,t,k,n,sort,source_url) values
-('maize_kla','1,000–1,250','Kampala','Aug 2026','up','maize',null,1,'https://farmgainafrica.org/market-outlook-report-august2026/'),
+('maize_kla','1,500–1,750','Kampala','Nov 2026','','maize',null,1,'https://farmgainafrica.org/market-outlook-report-november2026/'),
 ('maize_gulu','1,000','Gulu · Rakai · Kyotera','Aug 2026','','maize',null,2,null),
 ('maize_lira','1,100','Lira','Aug 2026','','maize',null,3,null),
 ('maize_arua','1,400–1,500','Arua','Aug 2026','','maize',null,4,null),
 ('maize_nak','1,500','Nakapiripirit (Karamoja)','Aug 2026','','maize',null,5,null),
-('beans_y','3,900–4,000','Kampala','Aug 2026','up','beans',null,6,null),
-('beans_s','3,600–3,800','Kampala','Aug 2026','up','beans',null,7,null),
-('beans_l','3,200–3,400','Kampala','Aug 2026','up','beans',null,8,null),
+('beans_new','7,000','Uganda','Nov 2026','up','beans',null,6,null),
+('beans_old','4,000–4,500','Uganda','Nov 2026','','beans',null,7,null),
+('matooke_kla','30,000–80,000','Kampala','Nov 2026','up','matooke',null,8,null),
 ('cassava_busia','1,200','Busia','Aug 2026','','cassava',null,9,null),
-('gnuts','4,500–5,000','Uganda','Jul 2026','up','',null,10,null),
-('dap','180,000','Uganda','Aug 2026','dn','',180000,11,null),
-('urea','250,000','Uganda','Aug 2026','up','',250000,12,null),
-('npk','140,000','Uganda','Aug 2026','dn','',140000,13,null)
+('sorghum_busia','1,363','Busia','Aug 2026','','sorghum',null,10,null),
+('sorghum_nak','1,200','Nakapiripirit (Karamoja)','Aug 2026','','sorghum',null,11,null),
+('gnuts','4,500–5,000','Uganda','Jul 2026','up','groundnuts',null,12,null),
+('fert','150,000–180,000','Kampala (Container Village)','Nov 2026','flat','',165000,13,null)
 on conflict (id) do nothing;
+-- Tidy-up for databases created from the earlier version of this file:
+update public.prices set k = 'groundnuts' where id = 'gnuts';
+delete from public.prices where id in ('beans_y','beans_s','beans_l','dap','urea','npk');
 
 -- AFTER you create your own account in the app, make yourself the admin (put your email in):
 -- update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');
