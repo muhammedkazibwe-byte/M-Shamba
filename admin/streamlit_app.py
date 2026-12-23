@@ -1,4 +1,5 @@
 """M-Shamba: the farmer app (sign up / sign in) and the admin dashboard on one link."""
+import base64
 import json
 import re
 from pathlib import Path
@@ -10,7 +11,20 @@ from supabase import create_client
 st.set_page_config(page_title="M-Shamba", page_icon="🌱", layout="wide")
 URL, KEY = st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_ANON_KEY"]   # public (anon) key only
 
-page = st.sidebar.radio("Open", ["Farmer app", "Admin"])
+st.markdown("""<style>
+[data-testid="stSidebar"]{background:linear-gradient(170deg,#065f46,#022c22)}
+[data-testid="stSidebar"] p,[data-testid="stSidebar"] span,[data-testid="stSidebar"] div{color:#ecfdf5}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:8px}
+[data-testid="stSidebar"] [role="radiogroup"] label{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.08);min-width:200px}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:#047857;box-shadow:inset 4px 0 0 #fbbf24}
+[data-testid="stSidebar"] button{background:transparent;border:1px solid #6ee7b7;width:100%}
+.block-container{padding:3rem 1.5rem 1rem}
+[data-testid="stMetric"]{border:1px solid rgba(5,150,105,.25);border-top:4px solid #047857;border-radius:16px;padding:14px 18px}
+</style>""", unsafe_allow_html=True)
+logo = next((f for f in (Path(__file__).resolve().parent / "favicon.svg", Path(__file__).resolve().parent.parent / "favicon.svg") if f.exists()), None)
+img = f'<img alt="" width="52" src="data:image/svg+xml;base64,{base64.b64encode(logo.read_bytes()).decode()}">' if logo else ""
+st.sidebar.markdown(f'<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">{img}<div style="font-size:21px;font-weight:700">M-Shamba</div></div>', unsafe_allow_html=True)
+page = st.sidebar.radio("Menu", ["Farmer app", "Admin"], label_visibility="collapsed")
 if page == "Farmer app":
     here = Path(__file__).resolve().parent
     src = next((f for f in (here / "index.html", here.parent / "index.html") if f.exists()), None)
