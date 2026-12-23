@@ -5,6 +5,9 @@ Reads the newest "Market Outlook" report from Farmgain Africa, picks out the
 prices it can recognise, shows you what would change, and (after you say yes)
 rewrites ONLY the marked price block inside index.html.
 
+NOTE: written for the August 2026 report layout. Newer reports word things differently, so it may
+recognise only some prices. Always check its output against the report.
+
 It never invents numbers: anything it cannot find keeps its old value and
 its old month, so a stale row is visible in the app.
 
